@@ -51,7 +51,7 @@ func canUnequipItem(ID)->Result:
 	var _item = getItem(ID)
 	var result = _item.canUnequip()
 	#for _slot in _idx:
-	#	var _tmp = canUnequipSlot(_slot)	TODO
+	#	var _tmp = canUnequipSlot(_slot)	TODO ??
 	#	if(!_tmp.OK): 
 	#		result.msg +=_tmp.msg+" "
 	#	result.OK = result.OK && _tmp.OK;
@@ -96,8 +96,12 @@ func addItem(item:EquipmentBase)->Result:		#TODO force:bool=false?
 	var _item=item
 	#if item is from wardrobe/Inventory, remove it there
 	if(item.wrefInventory):
-		item.wrefInventory.get_ref().removeItem(item);
-		_item=item.duplicate()	#you might have multiple helmets in inventory, we need a separate instance	
+		if(item.canStack()):
+			_item=item.duplicate()	#you might have multiple helmets in inventory, we need a separate instance	
+			item.wrefInventory.get_ref().removeItem(item);
+		else:
+			_item=item	#hack: duplicate does not work for property-arrays of object f.e. cursed items 
+			item.wrefInventory.get_ref().removeItem(item,1,true);
 	#Todo currently we have 2 copies of equipment - 1 for wardrobe 1 for outfit otherwise this will not work
 	list.push_back({"item":_item, "slots":_item.slotUse})
 	result=_item.equip(user);
@@ -110,7 +114,7 @@ func removeItem(ID:String, _force:bool=false)->Result:
 	var _allIds=getAllIds();
 	if(!_allIds.has(ID)):
 			return(result)	#already unequipped
-	#TODO result =(force)?result:this.canUnequipItem(ID);
+	result =canUnequipItem(ID) if !_force else result
 	if(!result.OK):
 		#this.postItemChange(ID,"unequip_fail",result.msg);
 		return(result);

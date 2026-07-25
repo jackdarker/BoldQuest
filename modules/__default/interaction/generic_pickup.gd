@@ -16,7 +16,10 @@ func get_buttons(menuid:String,buttons:Array):
 		buttons.push_back(Button_Config.new("Leave","",Global.main.removeScene.bind(parent_scene)))
 	return(buttons)
 
-func pickup(item):
+func pickup(item:ItemBase):
+	if item.hasTags([ItemTagEnum.Wear]):
+		var curse=Curse.new()
+		curse.configureCurse(item,Cutr_Onequip.new(),[Cuef_Sealing.new()])
 	Global.pc.inventory.addItem(item)
 	loot=null
 	obj.onPickup()

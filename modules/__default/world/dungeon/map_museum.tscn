@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bj5ehko80s5v5"]
+[gd_scene load_steps=8 format=3 uid="uid://bj5ehko80s5v5"]
 
 [ext_resource type="Script" uid="uid://mdmbfes3nri0" path="res://modules/__default/world/dungeon/map_museum.gd" id="1_e8yod"]
 [ext_resource type="PackedScene" uid="uid://bmqjt3osqo5g" path="res://game/world/dungeon_room.tscn" id="2_ng4h6"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cvvfjac56bjjl" path="res://game/world/interactables/snaretrap.tscn" id="4_hy8pf"]
 [ext_resource type="PackedScene" uid="uid://cp6gu23yitpy8" path="res://game/world/interactables/lootcontainer.tscn" id="5_6lhn8"]
 [ext_resource type="PackedScene" uid="uid://b37lrja0bpjtm" path="res://game/world/interactables/exit.tscn" id="7_6lhn8"]
+[ext_resource type="Script" uid="uid://cs4dkxf1ebhpp" path="res://modules/__default/item/shirt.gd" id="7_q8c0c"]
 
 [node name="map_museum" type="Node2D"]
 script = ExtResource("1_e8yod")
@@ -73,9 +74,11 @@ canWest = false
 canEast = false
 
 [node name="Exit" parent="room 8" instance=ExtResource("7_6lhn8")]
+visible = false
 position = Vector2(8, 8)
 target = "MansionEntry"
 label = "a fence door with a mansion behind"
 
 [node name="Pickup" parent="room 8" instance=ExtResource("4_eqskp")]
 position = Vector2(-8, -8)
+itemRef = ExtResource("7_q8c0c")

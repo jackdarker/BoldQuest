@@ -11,4 +11,5 @@ const Consumable = 300
 const Ingredient = 400
 const Ingredient_Craft = 401
 const Ingredient_Cook = 402
-const Body=501 
+const Body=501 #Bodypart
+const Wear=600 #clothing

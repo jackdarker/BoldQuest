@@ -10,7 +10,7 @@ var user:Character:
 	set(value):
 		wrefCharacter=weakref(value)
 	get:
-		return(wrefCharacter.get_ref())
+		return(wrefCharacter.get_ref() if wrefCharacter else null)
 		
 var amount:int = 1:
 	set(value):
@@ -103,6 +103,10 @@ func destroyMe():
 		queue_free()
 		#__destroyInProcess=0
 		
+
+func onTimeChange(now):		#TODO not called yet!
+	for n in bonus:
+		n.onTimeChange(now)
 
 func useCharge(_amount = 1):
 	#charges -= amount

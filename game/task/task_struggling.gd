@@ -37,7 +37,7 @@ func onDone():
 		target.thougness-=35
 	if(target.thougness<0):
 		target.escaped(self.char)
-	Global.main.getCurrentScene().menu("",true)    need to move this to processTime
+	Global.main.getCurrentScene().menu("",true)    #TODO need to move this to processTime
 	#if char.isPlayer:
 	#	Global.main.runScene("interaction_scene",
 	#	["generic_struggling",null,target],

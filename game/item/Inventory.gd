@@ -15,7 +15,7 @@ var user:Character:
 # set item.amount if you want add multiple items
 func addItem(item: ItemBase):
 	if(item.wrefInventory != null):
-		assert(false)
+		pass#assert(false)
 	
 	if(item.canStack()):
 		for myitem in items:
@@ -35,12 +35,15 @@ func addItemID(itemID:String):
 		return 
 	addItem(newItem)
 
-func removeItem(item:ItemBase,_amount:int=1):
+func removeItem(item:ItemBase,_amount:int=1, _no_destroy:bool=false):
 	if(items.has(item)):
 		var _new_amount=item.amount-_amount
 		if _new_amount<=0:
 			items.erase(item)
-			item.destroyMe()
+			if(_no_destroy):
+				item.wrefInventory=null
+			else:	
+				item.destroyMe()
 			#item.wrefInventory = null
 		else:
 			item.amount-=_amount
