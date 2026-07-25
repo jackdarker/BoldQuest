@@ -2,6 +2,9 @@ class_name TaskLooting extends Task
 
 var target:LootContainer
 
+func get_label()->String:
+	return ("loot "+target.label)
+
 func _init() -> void:
 	super()
 	ID="Looting"
