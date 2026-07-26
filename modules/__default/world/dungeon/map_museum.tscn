@@ -74,7 +74,6 @@ canWest = false
 canEast = false
 
 [node name="Exit" parent="room 8" instance=ExtResource("7_6lhn8")]
-visible = false
 position = Vector2(8, 8)
 target = "MansionEntry"
 label = "a fence door with a mansion behind"

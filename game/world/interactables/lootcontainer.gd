@@ -18,7 +18,7 @@ func getIconOffset()->Vector2:
 func getAvailableActions(_char:Character)->Array[Task]:
 	var _task=TaskLooting.new()
 	_task.target=self
-	if(_char.interuptableByTask(_task)):
+	if(_char.interuptableByTask(_task) && !Global.pc.effects.hasItemID("eff_trapped")):
 		return [_task]
 	else:
 		return[]

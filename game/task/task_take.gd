@@ -18,8 +18,6 @@ func getResult()->Result:
 		
 	return _res
 
-func start():
-	Global.main.processTimeUntilTaskDone()
 	
 func onDone():
 	if char.isPlayer:

@@ -16,9 +16,6 @@ func getResult()->Result:
 	else:
 		_res.Msg=char.getName()+" is inspecting"
 	return _res
-
-func start():
-	Global.main.processTimeUntilTaskDone()
 	
 func onDone():
 	if char.isPlayer:

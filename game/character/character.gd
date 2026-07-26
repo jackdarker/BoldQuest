@@ -97,6 +97,8 @@ func interuptableByTask(_task:Task)->bool:
 		if(effects.hasItemID("eff_trapped")):
 			if(!(_task is TaskStruggling)):
 				_res=false
+	elif(task.result!=Task.TASKRESULT.ONGOING):
+		return true
 	else:
 		return false
 	return _res

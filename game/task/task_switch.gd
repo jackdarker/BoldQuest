@@ -20,9 +20,6 @@ func getResult()->Result:
 		_res.Msg=char.getName()+" is switching"
 		
 	return _res
-
-func start():
-	Global.main.processTimeUntilTaskDone()
 	
 func onDone():
 	if char.isPlayer:

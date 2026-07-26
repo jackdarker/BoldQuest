@@ -1,11 +1,14 @@
 class_name TaskLeave extends Task
 
-var target:String
+var target:String	#ID of room or scene
 
 func _init() -> void:
 	super()
 	ID="Leaving"
 	duration=1*60
+
+func get_label()->String:
+	return ("exit to "+target)
 
 func getResult()->Result:
 	var _res:=Result.create(true,"")
@@ -17,4 +20,8 @@ func getResult()->Result:
 	return _res
 
 func onDone():
-	Global.main.runScene(target)
+	var _room=Global.World.getRoomByID(target)
+	if(_room):
+		_room._onEnter()
+	else:
+		Global.main.runScene(target)

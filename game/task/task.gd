@@ -41,7 +41,7 @@ func _init() -> void:
 	result=TASKRESULT.ONGOING
 
 func start():
-	pass
+	Global.main.processTimeUntilTaskDone()
 
 func processTime(_delta:int):
 	if(result!=TASKRESULT.ONGOING):

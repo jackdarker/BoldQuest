@@ -25,7 +25,7 @@ func canSave()->bool:
 func enterScene():
 	Global.hud.hudMode=Hud.HUDMODE.Explore
 	Global.hud.configureHudCenter(scene_hud.instantiate())
-	Global.pc.location=self.sceneID
+	#Global.pc.location=self.sceneID todo
 	Global.hud.visible=true
 	Global.hud.clearOutput()
 	Global.hud.clearInput()

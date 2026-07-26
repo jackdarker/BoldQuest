@@ -41,24 +41,6 @@ func _alignIcons():
 			for child in _groups[_class]:
 				child.position=_class
 
-## you have to add Action...-Nodes to the room for this 
-# some rooms might extend this to add built-in actions
-func updateHudActions():
-	return #TODO
-	var actions = get_children().filter(func(x): return (x is RoomAction))
-	for action in actions:
-		if(action.hidden()==0):
-			Global.hud.addButton(action.label, action.get_tooltip(),action.run,action.can_run )
-	#_alignIcons()
-	actions = get_children().filter(func(x): return (x is RoomInteractable))
-	for action:RoomInteractable in actions:
-		if(action.get_hidden()==0):
-			action.visible=true
-			for _task in action.getAvailableActions(Global.pc):
-				Global.hud.addButton(_task.get_label(), _task.get_tooltip(),Global.pc.assignTask.bind(_task),_task.canRun )
-		else:
-			action.visible=false
-
 #if ID is empty, returns a list of all interactable in the room [cabinet,NPC1]
 # but if the interactable has only 1 action returns the action
 #if ID is given returns a list of possible actions "cabinet"->[open,inspect]
@@ -109,7 +91,6 @@ func _onPreEnter():
 
 func _onEnter():
 	lastVisited=Global.main.getTime()
-	updateHudActions()
 	emit_signal("onEnter", self)
 
 func setHighlighted(high):

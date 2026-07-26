@@ -7,8 +7,9 @@ var state:int=0
 
 
 func on_setupScene():
-	parent_scene.player_pos=Global.World.getRoomByID("MuseumEntry")
-	assert(parent_scene.player_pos!=null)
+	Global.pc.location="MuseumEntry" #TODO 
+	#parent_scene.player_pos=Global.World.getRoomByID("MuseumEntry")
+	#assert(parent_scene.player_pos!=null)
 	pass
 
 func on_enterScene():

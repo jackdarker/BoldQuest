@@ -13,8 +13,3 @@ func getResult()->Result:
 		_res.Msg=char.getName()+" is working"
 		
 	return _res
-
-#func interuptableByTask(_task:Task)->bool:
-#	if(_task.ID=="Talking"):
-#		return true
-#	return false
