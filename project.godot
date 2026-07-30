@@ -27,6 +27,10 @@ GR="*res://game/GlobalRegistry.gd"
 window/size/initial_position_type=3
 window/stretch/mode="viewport"
 
+[global_group]
+
+Persist=""
+
 [input]
 
 action_1={

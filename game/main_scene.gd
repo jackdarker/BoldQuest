@@ -306,7 +306,9 @@ func postLoad():
 	Global.pc.effects.registerSignalItemsChanged(Global.hud.on_pc_effect_update)
 	Global.pc.inventory.item_added.connect(func(itemID): Global.toolTip.showNotification("Item added",itemID))
 	Global.pc.inventory.item_removed.connect(func(itemID): Global.toolTip.showNotification("Item removed",itemID))
-
+	
+	Global.World.setupMaps()
+	
 	#TODO force update HUD, also restore the running event ?
 	time_passed.emit(0)
 	Global.hud.on_pc_stat_update.call_deferred("pain",0)	#todo Global.pc.effects.forceUpdate()

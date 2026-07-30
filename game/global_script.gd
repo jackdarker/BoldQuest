@@ -87,7 +87,7 @@ func getAllSaves()->Array:
 func deleteSaveFile(slot):
 	DirAccess.remove_absolute(SAVE_DIR.path_join(slot))
 
-var compress_save:=true
+var compress_save:=false
 func saveToFileRaw(path,saveData):
 	if(compress_save):
 		var writer = ZIPPacker.new()
@@ -144,18 +144,54 @@ func loadData(data):
 	Global.pc.loadData(data.pc)
 	Global.QS.loadData(data["quests"]) #done after characters because checking inventory!
 	Tutorials.loadData(data.tutorials)
+	loadDataTree(data.nodes)
 	Global.main.postLoad()
-			
+
+func loadDataTree(nodes_data):
+	var save_nodes = get_tree().get_nodes_in_group("Persist")
+	for i in save_nodes:
+		i.free()
+		#await i.tree_exited
+	for data in nodes_data:
+		# Firstly, we need to create the object and add it to the tree and set its position.
+		var new_object = load(data["scene"]).instantiate()
+		get_node(data["parent"]).add_child(new_object)
+		new_object.position = Vector2(data["pos_X"], data["pos_Y"])
+
+		# Now we set the remaining variables.
+		for i in data.keys():
+			if i == "filename" or i=="scene" or i == "parent" or i == "pos_x" or i == "pos_y":
+				continue
+			new_object.set(i, data[i])
+		new_object.postLoad()
+	
 func saveData()->Variant:
 	var data ={
 		"globalregistry":GR.saveData(),
 		"main":Global.main.saveData(),
 		"pc": Global.pc.saveData(),
 		"quests":Global.QS.saveData(),
-		"tutorials":Tutorials.saveData()
+		"tutorials":Tutorials.saveData(),
+		"nodes":saveDataTree()
 	}
-		
+	
 	return(data)
+
+func saveDataTree()->Variant:
+	var data:Array[Dictionary]=[]
+	var save_nodes = get_tree().get_nodes_in_group("Persist")
+	for node in save_nodes:
+		# Check the node is an instanced scene so it can be instanced again during load.
+		if node.scene_file_path.is_empty():
+			print("persistent node '%s' is not an instanced scene, skipped" % node.name)
+			continue
+		# Check the node has a save function.
+		if !node.has_method("saveData"):
+			print("persistent node '%s' is missing a save() function, skipped" % node.name)
+			continue
+		# Call the node's save function.
+		data.push_back(node.call("saveData"))
+	return data
 
 ## note: all games share same settings-file
 func loadSettings():

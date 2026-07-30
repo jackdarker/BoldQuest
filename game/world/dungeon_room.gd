@@ -26,6 +26,25 @@ func _ready() -> void:
 	if(!roomName):
 		roomName = name
 
+func saveData()->Variant:
+	var data ={	
+		#"item":self.get_script().resource_path,	#get_script().get_global_name(),
+		"scene" : get_scene_file_path(),
+		"parent" : get_parent().get_path(),
+		"roomName":roomName,
+		"roomID": roomID,
+		"pos_X": position.x,
+		"pos_Y": position.y,
+		"W": canWest,
+		"S": canSouth,
+		"E": canEast,
+		"N": canNorth,
+	}
+	return(data)
+
+func postLoad():
+	pass
+
 ## distribute interactable-icons in a grid
 func _alignIcons():
 	if(visible):

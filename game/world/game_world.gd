@@ -44,20 +44,17 @@ func _ready()->void:
 	for mapID in mapFloors:
 		var mapPath = mapFloors[mapID]
 		var mapObject = load(mapPath).instantiate()
-		
-		#var newWorldFloor = worldFloorScene.instantiate()
-		#newWorldFloor.ID = mapID
-		#add_child(newWorldFloor)
-		#newWorldFloor.add_child(mapObject)
 		add_child(mapObject)
+	#setupMaps()
 	
+func setupMaps():	
 		#if(mapObject.get("canMeetNPCs")):
 		#	newWorldFloor.canMeetNPCs = mapObject.canMeetNPCs
 	
 	for f in get_children():
 		if(f.has_method("getRooms")):
-			if(floorDict.has(f.ID)):
-				assert(false)
+			#if(floorDict.has(f.ID)):
+			#	assert(false)
 			floorDict[f.ID] = f
 			if(!cells.has(f.ID)):
 				cells[f.ID] = {}
@@ -78,13 +75,14 @@ func processTime(_dt:int):
 		floor.processTime(_dt)
 	pass
 
-func hasRoom(floorid: String, pos: Vector2):
+func hasRoom(floorid: String, pos: Vector2)->bool:
 	if(!cells.has(floorid)):
 		return false
 	
 	if(!cells[floorid].has(pos)):
 		return false
-	
+	if(!cells[floorid][pos]):
+		return false
 	return true
 
 func getRoomByID(id:String)->DungeonRoom:
@@ -169,7 +167,7 @@ func registerRoom(floorid, room:DungeonRoom):
 	if(!room.roomID):
 		Log.error("Map Error: room at "+str(pos)+" has no roomID")
 	else:
-		if(roomDict.has(room.roomID)):
+		if(roomDict.has(room.roomID) && roomDict[room.roomID]):
 			Log.error("Map Error: room with id "+room.roomID+" is already registered")
 			room.queue_free()
 			return
