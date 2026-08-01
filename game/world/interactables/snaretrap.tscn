@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://bdrceteavd4cp" path="res://game/world/interactables/snaretrap.gd" id="1_4vo6b"]
 [ext_resource type="Texture2D" uid="uid://dj132t4l2afvh" path="res://assets/images/map/chest.png" id="3_0cfsc"]
 
-[node name="SnareTrap" type="Node2D"]
+[node name="SnareTrap" type="Node2D" groups=["Persist"]]
 script = ExtResource("1_4vo6b")
+primeTime = null
+maxThoughness = null
+label = null
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.25, 0.25)

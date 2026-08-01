@@ -48,3 +48,18 @@ func getRooms()->Array[DungeonRoom]:
 #			result.append_array(getRoomsRecursive(r))
 #	
 #	return result
+
+func saveData()->Variant:
+	var data ={	
+		#"item":self.get_script().resource_path,	#get_script().get_global_name(),
+		"scene" : get_scene_file_path(),
+		"parent" : get_parent().get_path(),
+		"pos_X": position.x,
+		"pos_Y": position.y,
+		"floorName":floorName,
+		"ID": ID,
+	}
+	return(data)
+
+func postLoad():
+	pass

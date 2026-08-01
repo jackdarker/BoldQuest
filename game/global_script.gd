@@ -107,6 +107,7 @@ func saveToFile(slot):
 	var _saveData = saveData()
 	saveToFileRaw(_path,_saveData)
 
+## loads savegame-data from a file
 func loadFromFileRaw(path)->Variant:
 	if not FileAccess.file_exists(path):
 		return null # Error! We don't have a save to load.
@@ -129,12 +130,14 @@ func loadFromFileRaw(path)->Variant:
 		assert(false, "Trying to load a bad save file "+str(path))
 		return null
 	return json.data
-		
+
+## triggers fileloading and switching to scene
 func loadFromFile(slot):
 	var _path=SAVE_DIR.path_join(slot)
 	var data = loadFromFileRaw(_path)
 	Global.goto_scene("res://game/main_scene.tscn",data)
 
+## initializes all game-object with the loaded data and triggers postLoad
 func loadData(data):
 	#TODO Global.settings.loadData(data.settings)		store settings in separate file?
 	#Note: data["info"] used by save-UI !
@@ -147,10 +150,14 @@ func loadData(data):
 	loadDataTree(data.nodes)
 	Global.main.postLoad()
 
+
+## restore nodes ; existing Prsist-Nodes will be deleted before!
+# only plain attributes can be restored; you have to implement some restore by adding property-setter (se pickup.gd)
 func loadDataTree(nodes_data):
 	var save_nodes = get_tree().get_nodes_in_group("Persist")
 	for i in save_nodes:
-		i.free()
+		if(i):	#nodes might be already null because they are subnodes of already deleted nodes
+			i.free()
 		#await i.tree_exited
 	for data in nodes_data:
 		# Firstly, we need to create the object and add it to the tree and set its position.
@@ -164,7 +171,8 @@ func loadDataTree(nodes_data):
 				continue
 			new_object.set(i, data[i])
 		new_object.postLoad()
-	
+
+## calls saveData() on all games objects to extract data
 func saveData()->Variant:
 	var data ={
 		"globalregistry":GR.saveData(),
@@ -177,6 +185,7 @@ func saveData()->Variant:
 	
 	return(data)
 
+## walks the node-tree and extracts data from "Persist" nodes by calling saveData
 func saveDataTree()->Variant:
 	var data:Array[Dictionary]=[]
 	var save_nodes = get_tree().get_nodes_in_group("Persist")

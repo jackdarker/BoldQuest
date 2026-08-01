@@ -1,7 +1,7 @@
 class_name RoomInteractable extends Node2D
 
 ## something someone can interact with
-## 
+## 	add SceneObject to Persist-Group and override saveData() & postLoad()
 
 @export var label:="some action"
 
@@ -9,6 +9,19 @@ func get_label()->String:
 	return label
 
 func _ready() -> void:
+	pass
+
+func saveData()->Variant:
+	var data ={	
+		"scene" : get_scene_file_path(),
+		"parent" : get_parent().get_path(),
+		"pos_X": position.x,
+		"pos_Y": position.y,
+		"_hiddenS":_hidden,
+	}
+	return(data)
+
+func postLoad():
 	pass
 
 func getAvailableActions(_char:Character)->Array[Task]:
@@ -22,6 +35,12 @@ func get_hidden()->int:
 func set_hidden(value:int):
 	_hidden=value
 	visible=(_hidden==0)
+
+var _hiddenS:int:	#hack for save/load
+	set(value):
+		set_hidden(value)
+	get():
+		return _hidden
 
 func _enter_tree() -> void:
 	position=Vector2(8,8)*getIconOffset()

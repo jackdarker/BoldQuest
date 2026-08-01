@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://m0v6lj0fjs1c" path="res://assets/images/icons/ic_pickup.svg" id="2_jfdsl"]
 [ext_resource type="Script" uid="uid://17n5k5dqobc2" path="res://modules/__default/item/seashell.gd" id="2_wlvur"]
 
-[node name="Pickup" type="Node2D"]
+[node name="Pickup" type="Node2D" groups=["Persist"]]
 script = ExtResource("1_jo4mf")
 itemRef = ExtResource("2_wlvur")
 

@@ -6,13 +6,42 @@ var timeSinceDefused:=0
 @export var primeTime:=60*60
 @export var maxThoughness:=100
 var thougness:=0
-var victim:Character
+
+var wrefVictim:WeakRef=null
+var victim:Character:
+	set(value):
+		if(value):
+			_victimID=value.uniqueID
+			wrefVictim=weakref(value)
+		else:
+			_victimID=""
+			wrefVictim=null
+	get:
+		return(wrefVictim.get_ref() if wrefVictim else null)
+
+var _victimID:=""	#see saveData
+var victimID:String:
+	set(value):
+		victim=Global.pc	#TODO how to get char from ID
+	get():
+		return _victimID
+
 
 func _ready() -> void:
 	super()
 	#set_hidden(255)	TODO traps are hidden
 	if(label=="" || label=="some action"):
 		label= "trap"
+
+func saveData()->Variant:
+	var data = super()
+	data["thougness"]=thougness
+	if(victim):
+		data["victimID"]=victimID
+	return(data)
+
+func postLoad():
+	pass
 
 func getIconOffset()->Vector2:
 	return Vector2(1,-1)

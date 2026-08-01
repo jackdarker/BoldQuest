@@ -33,6 +33,7 @@ func saveData()->Variant:
 		"parent" : get_parent().get_path(),
 		"roomName":roomName,
 		"roomID": roomID,
+		"name":name,
 		"pos_X": position.x,
 		"pos_Y": position.y,
 		"W": canWest,

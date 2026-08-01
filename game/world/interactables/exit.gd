@@ -6,7 +6,15 @@ func _ready() -> void:
 	super()
 	if(label=="" || label=="some action"):
 		label= "goto "+target
+		
+func saveData()->Variant:
+	var data = super()
+	data["target"]=target
 
+	return(data)
+
+func postLoad():
+	pass
 func getIconOffset()->Vector2:
 	return Vector2(-1,-1)
 

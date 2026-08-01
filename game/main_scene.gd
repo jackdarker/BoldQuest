@@ -308,11 +308,15 @@ func postLoad():
 	Global.pc.inventory.item_removed.connect(func(itemID): Global.toolTip.showNotification("Item removed",itemID))
 	
 	Global.World.setupMaps()
-	
-	#TODO force update HUD, also restore the running event ?
+		#TODO force update HUD, also restore the running event ?
 	time_passed.emit(0)
 	Global.hud.on_pc_stat_update.call_deferred("pain",0)	#todo Global.pc.effects.forceUpdate()
 	addDebugCmds() # add debug-commands TODO is this correct place?
+
+	var roomID=Global.pc.location #map_mansion@room 3
+	if(roomID.rsplit("@").size()>1):
+		Global.pc.location=""	#hack: onEnter triggers only if char is NOT already there
+		Global.World.getRoomByID(roomID)._onEnter()
 
 func addDebugCmds():
 	DbgConsole.addCommand("getversion",GR,"getGameVersionString",[],["version"],"")

@@ -1,7 +1,28 @@
 class_name Pickup extends RoomInteractable
 
 @export var itemRef:GDScript
-var item:ItemBase
+var item:ItemBase:
+	set(value):
+		item=value
+		itemRef=null
+	get():
+		return item
+
+var _item:Dictionary:	#hack for save/load
+	set(value):
+		var _itemInst=GR.createItem(value["ID"])
+		_itemInst.loadData(value)
+		item=_itemInst
+
+func saveData()->Variant:
+	var data = super()
+	data["itemRef"]=itemRef
+	if(item):
+		data["_item"]=item.saveData()
+	return(data)
+
+func postLoad():
+	pass
 
 func getIconOffset()->Vector2:
 	return Vector2(1,-1)
@@ -15,6 +36,7 @@ func getItem()->ItemBase:
 	if(!item):
 		item=itemRef.new()
 	return item
+	
 ## called when the item is really taken
 func onPickup():
 	queue_free()

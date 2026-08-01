@@ -11,6 +11,15 @@ func _ready() -> void:
 	if(label=="" || label=="some action"):
 		label= "small box"
 
+func saveData()->Variant:
+	var data = super()
+	data["timeSinceLooted"]=timeSinceLooted
+	data["loot"]=loot
+	return(data)
+
+func postLoad():
+	pass
+
 func getIconOffset()->Vector2:
 	return Vector2(1,-1)
 	

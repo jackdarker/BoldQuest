@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://i2fhg6b5nqlw" path="res://game/world/interactables/exit.gd" id="1_1u4jh"]
 [ext_resource type="Texture2D" uid="uid://d1buolc6d3dkp" path="res://assets/images/map/stairs.png" id="2_vsfo7"]
 
-[node name="Exit" type="Node2D"]
+[node name="Exit" type="Node2D" groups=["Persist"]]
 script = ExtResource("1_1u4jh")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
