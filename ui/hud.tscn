@@ -1,7 +1,7 @@
 [gd_scene load_steps=15 format=3 uid="uid://deyv2v8gvtbsu"]
 
 [ext_resource type="Script" uid="uid://cswadx3st3b6b" path="res://ui/hud.gd" id="1_276te"]
-[ext_resource type="PackedScene" uid="uid://sfxsabvmelqu" path="res://ui/character_hud.tscn" id="2_276te"]
+[ext_resource type="PackedScene" uid="uid://sfxsabvmelqu" path="res://ui/fragments/character_hud.tscn" id="2_276te"]
 [ext_resource type="PackedScene" uid="uid://b5ige5efic3t1" path="res://ui/fragments/mini_map.tscn" id="4_1v5rv"]
 [ext_resource type="PackedScene" uid="uid://c161u4nwshfs4" path="res://ui/fragments/hud_center_default.tscn" id="4_7ihmi"]
 [ext_resource type="Theme" uid="uid://tpolvb2u4itl" path="res://theme.tres" id="4_en2x2"]

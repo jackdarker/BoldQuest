@@ -9,5 +9,5 @@ script = ExtResource("1_jo4mf")
 itemRef = ExtResource("2_wlvur")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.25, 0.25)
+scale = Vector2(0.125, 0.125)
 texture = ExtResource("2_jfdsl")

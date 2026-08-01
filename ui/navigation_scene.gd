@@ -4,7 +4,7 @@ class_name NavigationScene extends "res://ui/default_scene.gd"
 
 var scene_ext:Array[SceneExtension]
 
-var msg_scn=ResourceLoader.load("res://ui/message_box.tscn")
+var msg_scn=ResourceLoader.load("res://ui/fragments/message_box.tscn")
 var scene_hud = preload("res://ui/fragments/hud_center_default.tscn")
 
 var menustack:Array[String]=[]	#sub-menu path

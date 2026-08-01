@@ -11,7 +11,7 @@ class_name CombatScene extends DefaultScene
 
 signal fight_next
 
-var scene_charWidget = preload("res://ui/character_hud.tscn")
+var scene_charWidget = preload("res://ui/fragments/character_hud.tscn")
 var scene_hudCombat = preload("res://ui/fragments/hud_center_combat.tscn")
 
 var combatSetup:CombatSetup

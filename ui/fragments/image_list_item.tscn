@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://c8qw0h1nshdir"]
 
-[ext_resource type="Texture2D" uid="uid://bfsnd42fd1rpm" path="res://icon.svg" id="1_67525"]
-[ext_resource type="Script" uid="uid://bo8hgct5jyh2m" path="res://ui/image_list_item.gd" id="1_vn0ym"]
+[ext_resource type="Texture2D" uid="uid://c3a8f8abwpmdk" path="res://icon.svg" id="1_67525"]
+[ext_resource type="Script" uid="uid://bo8hgct5jyh2m" path="res://ui/fragments/image_list_item.gd" id="1_vn0ym"]
 
 [node name="ImageListItem" type="Control"]
 custom_minimum_size = Vector2(120, 180)
