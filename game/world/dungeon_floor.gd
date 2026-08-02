@@ -10,7 +10,7 @@ class_name DungeonFloor extends Node2D
 @export var floorName:=""
 @export var initOnStartup:=false	## TODO by default a floor is only added to world when player visits it first time, this forced to add on game-start
 
-var Mobs:Dictionary
+var Mobs:Array[String]=[]
 
 func _ready() -> void:
 	if(!ID):
@@ -18,9 +18,12 @@ func _ready() -> void:
 	if(!floorName):
 		floorName = ID
 
+func getMob(mobID:String)->Character:
+	return(GR.getUniqueCharacter(mobID))
+
 func processTime(_dt:int):
-	for mob in Mobs.values():
-		mob.processTime(_dt)
+	for mobid in Mobs:
+		GR.getUniqueCharacter(mobid).processTime(_dt)
 	for room in getRooms():
 		room.processTime(_dt)	
 
@@ -58,6 +61,7 @@ func saveData()->Variant:
 		"pos_Y": position.y,
 		"floorName":floorName,
 		"ID": ID,
+		"Mobs": Mobs,
 	}
 	return(data)
 

@@ -6,7 +6,7 @@ class_name InteractionScene extends NavigationScene
 @export var back_image:Texture=null		#background-image, default color if null
 @export var dialogue_gdscript  = null
 var args:Array
-var chars:Array[Character]=[]
+var chars:Array[Character]=[]	#characters partaking in dialog,chars[0] is initiator
 
 var enabled_buttons : Array[Button] = []
 

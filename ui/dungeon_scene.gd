@@ -84,10 +84,9 @@ func beforeMove(from:DungeonRoom,to:DungeonRoom)->Result:
 ## if this returns false, a scene is injected and if the outcome is successful, the move is completed
 
 func renderRoom():
-	var mobs = Global.World.getRoomByID(Global.pc.location).getFloor().Mobs.values()
+	var mobs = Global.World.getRoomByID(Global.pc.location).getMobs()
 	for mob in mobs:
-		if mob.location==Global.pc.location:
-			Global.hud.say(mob.getName()+" is around.")
+		Global.hud.say(mob.getName()+" is around.")
 
 #region DefaultExtension
 ## this extension is added before others and contains some basic dungeon stuff

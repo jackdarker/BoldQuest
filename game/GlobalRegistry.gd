@@ -676,6 +676,9 @@ func createCharacter(ID: String)->Character:
 	
 	return newItem
 
+func getUniqueCharacter(uniqueID:String)->Character:
+	return characterInstances[uniqueID]
+
 ## call this once after createCharacter to make them persistent; createCharacter will then reuse them and not create anew
 ## data is stored in savegame
 func addCharacterAsUnique(character:Character):

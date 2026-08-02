@@ -88,9 +88,22 @@ func getInteractables(InteractableID:String, _char:Character=Global.pc)->Array:
 	
 	return actions
 
+func getMobs()->Array[Character]:
+	var _Mobs:Array[Character]=[]
+	var _Mob
+	for mobid in getFloor().Mobs:
+		_Mob=GR.getUniqueCharacter(mobid)
+		if (roomID==_Mob.location):
+			_Mobs.push_back(_Mob)
+	return(_Mobs)
+
 func processTime(_dt:int):
 	var _mobsOld=get_children().filter(func(x):return(x is NPCIcon))
-	var _mobsHere=getFloor().Mobs.values().filter(func(x): return(x.location==roomID))
+	var _mobsHere=[]
+	for mobID in getFloor().Mobs:
+		var _mob=GR.getUniqueCharacter(mobID)
+		if(_mob.location==roomID):
+			_mobsHere.push_back(_mob)
 	var _mobsNew=[]
 	#remove icon from removed NPC
 	var _mobsOld2=_mobsOld.filter(func(x):return (!_mobsHere.any(func(y):return(y.uniqueID==x.ID))))

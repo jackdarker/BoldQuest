@@ -3,6 +3,7 @@ extends DungeonFloor
 
 func _ready() -> void:
 	super()
-	var _char=MobLizardman.new()
+	var _char= GR.createCharacter("Lizardman")  #MobLizardman.new()
+	GR.addCharacterAsUnique(_char)
 	_char.location="MuseumExhibit1"
-	Mobs[_char.uniqueID]=_char
+	Mobs.push_back(_char.uniqueID)
