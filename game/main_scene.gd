@@ -39,6 +39,9 @@ func _ready() -> void:
 	Global.hud.status_requested.connect(func(): $WndStatus.visible=true)
 	Global.hud.menu_requested.connect(func(): $WndPause.visible=true)
 	
+	Global.hud.inv.set_character(Global.pc)
+	Global.hud.outfit.outfit=true
+	Global.hud.outfit.set_character(Global.pc)
 	Global.hud.map.assignWorld()
 	postLoad()
 

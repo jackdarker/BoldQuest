@@ -35,16 +35,22 @@ func say(text,who:Dictionary={}):
 		%msg.get_parent().ensure_control_visible(label)
 
 func show_picture_center(_texture:Texture):
-	%pictureC.texture=_texture
-	%pictureC.visible=true if _texture!=null else false
+	__fix_image_size(_texture,%pictureC)
+	%pictureC.get_parent().visible=(_texture!=null)
 
 func show_picture_left(_texture:Texture):
-	%pictureL.texture=_texture
-	%pictureL.visible=true if _texture!=null else false
+	__fix_image_size(_texture,%pictureL)
 
 func show_picture_right(_texture:Texture):
-	%pictureR.texture=_texture
-	%pictureR.visible=true if _texture!=null else false
+	__fix_image_size(_texture,%pictureR)
+
+func __fix_image_size(_texture:Texture,control:TextureRect):
+	control.texture=_texture
+	if(_texture && _texture.get_size()<control.size  ):
+		control.stretch_mode=TextureRect.StretchMode.STRETCH_KEEP
+	else:
+		control.stretch_mode=TextureRect.StretchMode.STRETCH_KEEP_ASPECT	
+	control.visible=(_texture!=null)
 
 func clearOutput():
 	for child in %msg.get_children():

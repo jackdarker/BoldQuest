@@ -85,6 +85,7 @@ func loadData(data):
 		var _char=GR.createCharacter(_charID)	#instead of just constructing Character+loadData recreate from specific script
 		if (_char):	#TODO version-fixing of renamed/altered chars
 			_char.loadData(data["uniqueChars"][_charID])
+			characterInstances[_charID]=_char
 	
 func saveData()->Variant:
 	var data:Dictionary ={
@@ -100,7 +101,7 @@ func saveData()->Variant:
 			_moduleDic[flagid]=moduleFlags[moduleid][flagid]
 		data[moduleid]=_moduleDic
 	
-	for _char:Character in characterInstances.keys():
+	for _char:String in characterInstances.keys():
 		data["uniqueChars"][_char]=characterInstances[_char].saveData()
 	
 	return(data)
@@ -665,7 +666,6 @@ func registerCharacter(moduleID:String,path: String):
 	var itemObject = item.new()
 	characters[itemObject.ID] = item
 
-#TODO Unique characters should not be created multiple times
 func createCharacter(ID: String)->Character:
 	if(!characters.has(ID)):
 		Log.error("ERROR: character with the ID "+ID+" wasn't found")

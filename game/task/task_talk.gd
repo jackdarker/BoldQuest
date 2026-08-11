@@ -8,6 +8,9 @@ func _init() -> void:
 	ID="Talking"
 	duration=30*60
 
+func get_label()->String:
+	return ("talk to "+charB.getName())
+
 func getResult()->Result:
 	var _res:=Result.create(true,"")
 	if(result==TASKRESULT.DONE):

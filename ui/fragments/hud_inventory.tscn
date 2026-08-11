@@ -34,4 +34,4 @@ oversampling_override = 1.0
 visible = true
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
-[connection signal="id_pressed" from="menu" to="." method="_on_menu_id_pressed"]
+[connection signal="index_pressed" from="menu" to="." method="_on_menu_index_pressed"]

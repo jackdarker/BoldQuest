@@ -89,3 +89,9 @@ func _on_mouse_entered() -> void:
 
 func _on_mouse_exited() -> void:
 	Global.toolTip.hideTooltip(self)
+
+
+func _on_gui_input(event: InputEvent) -> void:
+	if(event is InputEventMouseButton):
+		selected.emit(self.data.getID())
+	pass # Replace with function body.
