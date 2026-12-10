@@ -1,17 +1,17 @@
 class_name GameWorld extends Node2D
 
+## contains all floors
+
 #TODO when zooming out expand darkcenter to cover everything
 #TODO func to modify darkness-area
 
-## contains all floors
-enum Direction {WEST, NORTH, EAST, SOUTH}
+
+enum Direction {NORTH=1, EAST=2, SOUTH=4,WEST=8}
+const AllDirections=[Direction.WEST, Direction.NORTH, Direction.EAST, Direction.SOUTH]
 const GRID:int=64	#room to room grid
 const HIGHLIGHT:=Color.CHOCOLATE
 
 signal on_enter_room(room:DungeonRoom)
-
-static func getAllDirections():
-	return [Direction.WEST, Direction.NORTH, Direction.EAST, Direction.SOUTH]
 
 static func getOppositeDir(theDir):
 	if(theDir == Direction.WEST):
@@ -23,6 +23,22 @@ static func getOppositeDir(theDir):
 	if(theDir == Direction.SOUTH):
 		return Direction.NORTH
 	return -1
+	
+static func DirVector(d: int) -> Vector2i:
+	match d:
+		Direction.NORTH: return Vector2i(0, 1*GRID)
+		Direction.EAST: return Vector2i(1*GRID, 0)
+		Direction.SOUTH: return Vector2i(0, -1*GRID)
+		Direction.WEST: return Vector2i(-1*GRID, 0)
+	return Vector2i.ZERO
+
+static func DirLabel(d: int) -> String:
+	match d:
+		Direction.NORTH: return "north"
+		Direction.EAST: return "east"
+		Direction.SOUTH: return "south"
+		Direction.WEST: return "west"
+	return "?"
 
 var roomScene = preload("res://game/world/dungeon_room.tscn")
 var roomConnectionScene = preload("res://game/world/dungeon_connection.tscn")
@@ -131,23 +147,7 @@ func canGo(floorid: String, pos: Vector2, dir):
 	
 	var room1 = cells[floorid][pos]
 	var room2 = cells[floorid][pos2]
-	if(dir == Direction.WEST):
-		if(room1.canWest):# && room2.canEast):
-			return true
-		return false
-	if(dir == Direction.EAST):
-		if(room1.canEast):# && room2.canWest):
-			return true
-		return false
-	if(dir == Direction.NORTH):
-		if(room1.canNorth):# && room2.canSouth):
-			return true
-		return false
-	if(dir == Direction.SOUTH):
-		if(room1.canSouth):# && room2.canNorth):
-			return true
-		return false
-	return false
+	return(room1.doors & dir)
 
 func getConnectedRooms(roomid: String)->Array:
 	var _rooms:Array=[applyDirectionID(roomid,Direction.WEST),
@@ -220,7 +220,7 @@ func addTransitions(floorIDs:Array = []):
 			# update connector for each cell: connectors[[E-Room,W-Room]]={leftToright:true,rightToleft:false}
 			# or   connectors[[N-Room,S-Room]]={NToS:false}
 			# 
-			if(canGo(floorid, pos, Direction.EAST)):
+			if(canGo(floorid, pos, Direction.EAST) && canGo(floorid, pos+Vector2(1,0), Direction.WEST)):
 				var transitionLine = roomConnectionScene.instantiate()
 				_room.add_child(transitionLine)
 				transitionLine.global_position = (pos + Vector2(0.5, 0))*GRID
@@ -230,7 +230,7 @@ func addTransitions(floorIDs:Array = []):
 				astar.connect_points(_room.astarID, nextRoom.astarID)
 				_room.astarConnections.append(nextRoom.astarID)
 				
-			if(canGo(floorid, pos, Direction.SOUTH)):
+			if(canGo(floorid, pos, Direction.SOUTH) && canGo(floorid, pos+Vector2(0,1), Direction.NORTH)):
 				#print("ADD TRANSITION FROM "+str(pos)+" TO SOUTH")
 				var transitionLine = roomConnectionScene.instantiate()
 				transitionLine.rotation_degrees = 90
@@ -241,6 +241,15 @@ func addTransitions(floorIDs:Array = []):
 				var nextRoom = getRoomByID(nextRoomID)
 				astar.connect_points(_room.astarID, nextRoom.astarID)
 				_room.astarConnections.append(nextRoom.astarID)
+			
+			if(canGo(floorid, pos, Direction.EAST) && !canGo(floorid, pos+Vector2(1,0), Direction.WEST)):
+				_room.doors = _room.doors & (Direction.WEST | Direction.NORTH | Direction.SOUTH)
+			if(canGo(floorid, pos, Direction.WEST) && !canGo(floorid, pos+Vector2(-1,0), Direction.EAST)):
+				_room.doors = _room.doors & (Direction.EAST | Direction.NORTH | Direction.SOUTH)
+			if(canGo(floorid, pos, Direction.SOUTH) && !canGo(floorid, pos+Vector2(0,1), Direction.NORTH)):
+				_room.doors = _room.doors & (Direction.EAST | Direction.NORTH | Direction.WEST)
+			if(canGo(floorid, pos, Direction.NORTH) && !canGo(floorid, pos+Vector2(0,-1), Direction.SOUTH)):
+				_room.doors = _room.doors & (Direction.EAST | Direction.SOUTH | Direction.WEST)
 
 func switchToFloor(floorID):
 	for myfloorid in floorDict:

@@ -13,7 +13,8 @@ func on_enterScene():
 func get_buttons(menuid:String,buttons:Array):
 	if(menuid==""):
 		#buttons.push_back(Button_Config.new("go somewhere else...","",parent_scene.menu.bind("walk")))
-		buttons.push_back(Button_Config.new("enter realm","",Global.main.runScene.bind("dng_museum")))
+		buttons.push_back(Button_Config.new("enter castle","",Global.main.runScene.bind("dng_castle")))
+		buttons.push_back(Button_Config.new("enter museum","",Global.main.runScene.bind("dng_museum")))
 		#buttons.push_back(Button_Config.new("craft...","",parent_scene._on_bt_craft_pressed))
 		#buttons.push_back(Button_Config.new("sleep until morning","",parent_scene._on_bt_sleep_pressed))
 	if(menuid=="walk"):

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dh4ta7suguoko"]
+
+[ext_resource type="Script" uid="uid://djkrix1uq1dgs" path="res://modules/__default/world/dungeon/map_castle.gd" id="1_wu2rd"]
+
+[node name="map_castle" type="Node2D"]
+script = ExtResource("1_wu2rd")
+ID = "map_castle"
+floorName = "Castle"
+randomized = true

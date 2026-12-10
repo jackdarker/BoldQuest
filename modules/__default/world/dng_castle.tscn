@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://dvqe0gpf75rg4"]
+
+[ext_resource type="PackedScene" uid="uid://bk5j1sap5e2xd" path="res://ui/dungeon_scene.tscn" id="1_pwyfg"]
+[ext_resource type="Script" uid="uid://dp46x1g20xtpv" path="res://modules/__default/world/dng_castle.gd" id="2_pwyfg"]
+
+[node name="Scene" instance=ExtResource("1_pwyfg")]
+script = ExtResource("2_pwyfg")

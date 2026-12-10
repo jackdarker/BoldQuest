@@ -1,21 +1,26 @@
 class_name DungeonRoom extends Node2D
 
-@export var roomName := ""	#leave mepty to auto-generate
-@export var roomID := ""	#id needs to be unique in world; leave mepty to auto-generate
+@export var roomName := ""	#leave empty to auto-generate
+@export var roomID := ""	#id needs to be unique in world; leave empty to auto-generate
 @export_multiline var roomDescription := ""
 @export_multiline var blindRoomDescription := ""
-@export var canWest = true
-@export var canNorth = true
-@export var canEast = true
-@export var canSouth = true
+@export_flags("N:1", "E:2", "S:4", "W:8") var doors := 15
+@export var astarConnectedTo:Array[String]= []	# this is used by NPC; add ActionLeave for PC!
+@export_category("Build-settings")
+@export var pinned := false     ## fixed position, is never moved
+@export var mandatory := false  ## must be placed when building
+@export_flags("N:1", "E:2", "S:4", "W:8") var forbidden := 0 ## dont place any room here
+
 var lastVisited:int=0
+
+# used for builder
+var placed := false
 
 signal onEnter(room)
 signal onPreEnter(room)
 #signal onReact(room, key)
 
 var astarID
-@export var astarConnectedTo:Array[String]= []	# this is used by NPC; add ActionLeave for PC!
 var astarConnections:Array = []
 
 var NPCIcon=preload("res://game/world/interactables/npc.tscn")
@@ -36,10 +41,9 @@ func saveData()->Variant:
 		"name":name,
 		"pos_X": position.x,
 		"pos_Y": position.y,
-		"W": canWest,
-		"S": canSouth,
-		"E": canEast,
-		"N": canNorth,
+		"doors": doors,
+		"forbidden": forbidden,
+		"placed":placed,
 	}
 	return(data)
 
@@ -145,5 +149,8 @@ func getScene()->Node:
 	return myParent
 
 ## returns coordinated of the room on the floor
-func getCell() -> Vector2:
-	return Vector2(round(global_position.x / GameWorld.GRID), round(global_position.y / GameWorld.GRID))
+func getCell() -> Vector2:		#TODO why global_position?
+	return Vector2(round(position.x / GameWorld.GRID), round(position.y / GameWorld.GRID))
+
+func has_door(d: int) -> bool:
+	return (doors & d) != 0

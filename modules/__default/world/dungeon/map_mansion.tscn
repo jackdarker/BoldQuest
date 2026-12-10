@@ -10,44 +10,29 @@ floorName = "Mansion"
 
 [node name="room 1" parent="." instance=ExtResource("2_d3wtu")]
 roomID = "MansionEntry"
-canWest = false
-canNorth = false
 
 [node name="room 2" parent="." instance=ExtResource("2_d3wtu")]
 position = Vector2(64, 0)
 
 [node name="room 3" parent="." instance=ExtResource("2_d3wtu")]
 position = Vector2(128, 0)
-canNorth = false
-canEast = false
-astarConnectedTo = Array[String](["nav_beach"])
 
 [node name="room 4" parent="." instance=ExtResource("2_d3wtu")]
 position = Vector2(128, 64)
 roomDescription = "You found a secret room."
-canWest = false
-canEast = false
 
 [node name="room 5" parent="." instance=ExtResource("2_d3wtu")]
 position = Vector2(128, 128)
 roomDescription = "You found a secret room."
-canEast = false
-canSouth = false
 
 [node name="room 6" parent="." instance=ExtResource("2_d3wtu")]
 position = Vector2(64, 128)
 roomDescription = "You found a secret room."
-canNorth = false
-canSouth = false
 
 [node name="room 7" parent="." instance=ExtResource("2_d3wtu")]
 position = Vector2(0, 128)
 roomDescription = "You found a secret room."
-canWest = false
-canSouth = false
 
 [node name="room 8" parent="." instance=ExtResource("2_d3wtu")]
 position = Vector2(0, 64)
 roomDescription = "You found a secret room."
-canWest = false
-canEast = false

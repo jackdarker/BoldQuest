@@ -104,7 +104,7 @@ class DefaultExt extends SceneExtension:
 		if(menuid==""):
 			# add move keys
 			if(!Global.pc.effects.hasItemID("eff_trapped")):
-				for x in GameWorld.getAllDirections():
+				for x in GameWorld.AllDirections:
 					var _move=TaskMove.new()
 					_move.moveDirection(room.roomID,x)
 					buttons.push_back(Button_Config.new(_move.get_label(),_move.get_tooltip(),

@@ -8,7 +8,7 @@ class_name DungeonFloor extends Node2D
 
 @export var ID:=""
 @export var floorName:=""
-@export var initOnStartup:=false	## TODO by default a floor is only added to world when player visits it first time, this forced to add on game-start
+@export var randomized:=false
 
 var Mobs:Array[String]=[]
 

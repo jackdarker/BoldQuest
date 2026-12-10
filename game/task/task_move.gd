@@ -26,9 +26,9 @@ func canRun()->Result:
 func getResult()->Result:
 	var _res:=Result.create(true,"")
 	if(result==TASKRESULT.DONE):
-		_res.Msg=char.getName()+" is now in "+target
+		_res.Msg=char.getName()+" arrived."
 	else:
-		_res.Msg=char.getName()+" is moving to "+target
+		_res.Msg=char.getName()+" arrived."
 		
 	return _res
 
