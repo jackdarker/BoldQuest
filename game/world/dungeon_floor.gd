@@ -1,18 +1,21 @@
 class_name DungeonFloor extends Node2D
 
-## a world can have multiple floors
-## each floor has multiple rooms 
+## a world can have multiple floors (DungeonFloor). 
+## each floor has multiple rooms (DungeonRoom)
 ## rooms need to be arranged in quadratic grid with possible connection in 4 directions
 ## a room can also connect to a room in a different floor (stairs)
+## A floor (aka Map) can either be pre-designed (as a .tscn;) 
+## or randomized on first visit (by defining rooms and using DungeonBuilder for layout)
 
-
-@export var ID:=""
-@export var floorName:=""
+@export var ID:=""	## needs to be unique in the game; usually like "map_xxx.tscn"
+@export var floorName:=""	## name for display
 @export var randomized:=false
+@export var reuse:=true	## Usually a floor will not be re-created unless reuse=false
 
 var Mobs:Array[String]=[]
 
 func _ready() -> void:
+	add_to_group("Persist") # Because the fllors are created dynaical, we need to add group per code
 	if(!ID):
 		ID = name
 	if(!floorName):
@@ -64,6 +67,9 @@ func saveData()->Variant:
 		"Mobs": Mobs,
 	}
 	return(data)
+
+func beforeEnter():
+	pass
 
 func postLoad():
 	pass

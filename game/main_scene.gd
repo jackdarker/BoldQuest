@@ -42,6 +42,7 @@ func _ready() -> void:
 	Global.hud.inv.set_character(Global.pc)
 	Global.hud.outfit.outfit=true
 	Global.hud.outfit.set_character(Global.pc)
+	Global.World.setupMaps()
 	Global.hud.map.assignWorld()
 	postLoad()
 
@@ -309,17 +310,16 @@ func postLoad():
 	Global.pc.effects.registerSignalItemsChanged(Global.hud.on_pc_effect_update)
 	Global.pc.inventory.item_added.connect(func(itemID): Global.toolTip.showNotification("Item added",itemID))
 	Global.pc.inventory.item_removed.connect(func(itemID): Global.toolTip.showNotification("Item removed",itemID))
-	
-	Global.World.setupMaps()
-		#TODO force update HUD, also restore the running event ?
+	#	Global.World.setupMaps()
+	#TODO force update HUD, also restore the running event ?
 	time_passed.emit(0)
 	Global.hud.on_pc_stat_update.call_deferred("pain",0)	#todo Global.pc.effects.forceUpdate()
 	addDebugCmds() # add debug-commands TODO is this correct place?
 
-	var roomID=Global.pc.location #map_mansion@room 3
-	if(roomID.rsplit("@").size()>1):
+	var _room=Global.World.getRoomByID(Global.pc.location) #map_mansion@room 3
+	if(_room):
 		Global.pc.location=""	#hack: onEnter triggers only if char is NOT already there
-		Global.World.getRoomByID(roomID)._onEnter()
+		_room._onEnter()
 
 func addDebugCmds():
 	DbgConsole.addCommand("getversion",GR,"getGameVersionString",[],["version"],"")

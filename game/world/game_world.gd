@@ -5,6 +5,9 @@ class_name GameWorld extends Node2D
 #TODO when zooming out expand darkcenter to cover everything
 #TODO func to modify darkness-area
 
+#TODO:depending on "reuse", the map is scrapped after leaving if false or not if true
+# this will force recreation when the player visits the map again
+# scraping is triggered when switching floor
 
 enum Direction {NORTH=1, EAST=2, SOUTH=4,WEST=8}
 const AllDirections=[Direction.WEST, Direction.NORTH, Direction.EAST, Direction.SOUTH]
@@ -47,9 +50,9 @@ var worldFloorScene = preload("res://game/world/dungeon_floor.tscn")
 #@onready var mapview=$SubViewport
 var astar:AStar2D
 var astarIDToRoomIDMap:={}
-var floorDict:={}
-var roomDict:={}
-var cells:={}
+var floorDict:={}	# {"floor1":floor1 ,...}		
+var roomDict:={}	# {"floor1@room22":room22 ,...}
+var cells:={}	# {"floor1":{(0,0):room22, (0,1):room23} ,...}
 var lastAimedRoomID:=""
 var highlightedRoom:DungeonRoom
 
@@ -66,7 +69,9 @@ func _ready()->void:
 func setupMaps():	
 		#if(mapObject.get("canMeetNPCs")):
 		#	newWorldFloor.canMeetNPCs = mapObject.canMeetNPCs
-	
+	floorDict={}
+	roomDict={}
+	cells={}
 	for f in get_children():
 		if(f.has_method("getRooms")):
 			#if(floorDict.has(f.ID)):
@@ -81,9 +86,27 @@ func setupMaps():
 				cell.global_position.y = round(cell.global_position.y / GRID) * GRID
 				
 				registerRoom(f.ID, cell)
-	camera.get_viewport()
+	#camera.get_viewport()
 	addTransitions()
-	aimCamera("room 1",true)
+	#aimCamera("room 1",true)
+
+func setupMap(floorID:String):
+	clearFloor(floorID)
+	for f in get_children():
+		if(f.has_method("getRooms") && f.ID==floorID):
+			#if(floorDict.has(f.ID)):
+			#	assert(false)
+			floorDict[f.ID] = f
+			if(!cells.has(f.ID)):
+				cells[f.ID] = {}
+			var _cells = f.getRooms()
+			
+			for cell in _cells:	#fix position in case wasnt placed accuratly
+				cell.global_position.x = round(cell.global_position.x / GRID) * GRID
+				cell.global_position.y = round(cell.global_position.y / GRID) * GRID
+				
+				registerRoom(f.ID, cell)
+	addTransitions([floorID])
 
 ## ticks all rooms
 func processTime(_dt:int):
@@ -199,6 +222,7 @@ func clearFloor(floorID:String):
 		
 		_room.queue_free()
 		floorcells.erase(pos)
+	#floorDict.erase(floorID)	TODO 
 	
 ## builts the connections between rooms
 # this checks neighboring rooms and their can... properties
@@ -252,13 +276,15 @@ func addTransitions(floorIDs:Array = []):
 				_room.doors = _room.doors & (Direction.EAST | Direction.SOUTH | Direction.WEST)
 
 func switchToFloor(floorID):
+	var prevfloor
 	for myfloorid in floorDict:
-		var floorObject = floorDict[myfloorid]
-		
-		if(myfloorid == floorID):
-			floorObject.visible = true
-		else:
-			floorObject.visible = false
+		var floor=floorDict[myfloorid]
+		if(floor.visible && floorID!=floorID):
+			prevfloor=floor
+		floor.visible = (myfloorid == floorID)
+	
+	if(prevfloor && !prevfloor.reuse):
+		clearFloor(prevfloor.ID)
 
 #region camera
 func aimCamera(roomID, instantly:bool = false) -> bool:

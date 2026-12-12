@@ -143,11 +143,13 @@ func loadData(data):
 	#Note: data["info"] used by save-UI !
 	Global.main.beforeLoad()
 	GR.loadData(data.globalregistry)
+	loadDataTree(data.nodes)
+	Global.World.setupMaps()
 	Global.main.loadData(data.main)
 	Global.pc.loadData(data.pc)
 	Global.QS.loadData(data["quests"]) #done after characters because checking inventory!
 	Tutorials.loadData(data.tutorials)
-	loadDataTree(data.nodes)
+	
 	Global.main.postLoad()
 
 
@@ -188,6 +190,8 @@ func saveData()->Variant:
 ## walks the node-tree and extracts data from "Persist" nodes by calling saveData
 func saveDataTree()->Variant:
 	var data:Array[Dictionary]=[]
+	#var all_nodes=get_node("/root/MainScene/Hud/HBoxContainer/LeftPanel/MarginContainer/VBoxContainer2/TabContainer/Map/SubViewportContainer/SubViewport/GameWorld/map_museum")
+	#var groups=all_nodes.get_groups()
 	var save_nodes = get_tree().get_nodes_in_group("Persist")
 	for node in save_nodes:
 		# Check the node is an instanced scene so it can be instanced again during load.

@@ -16,16 +16,15 @@ floorName = "Museum"
 
 [node name="room 1" parent="." instance=ExtResource("2_ng4h6")]
 roomID = "MuseumEntry"
-canWest = false
-canNorth = false
 
 [node name="room 2" parent="." instance=ExtResource("2_ng4h6")]
 position = Vector2(64, 0)
-canNorth = false
-canSouth = false
 
 [node name="SnareTrap" parent="room 2" instance=ExtResource("4_hy8pf")]
 position = Vector2(-64, 128)
+primeTime = 3600
+maxThoughness = 100
+label = "some action"
 
 [node name="Lootcontainer" parent="room 2" instance=ExtResource("5_6lhn8")]
 position = Vector2(8, -16)
@@ -33,34 +32,24 @@ position = Vector2(8, -16)
 [node name="room 3" parent="." instance=ExtResource("2_ng4h6")]
 position = Vector2(128, 0)
 roomID = "MuseumToMansionExit"
-canNorth = false
-canEast = false
 astarConnectedTo = Array[String](["nav_beach"])
 
 [node name="room 4" parent="." instance=ExtResource("2_ng4h6")]
 position = Vector2(128, 64)
 roomID = "MuseumExhibit1"
 roomDescription = "You found a secret room."
-canWest = false
-canEast = false
 
 [node name="room 5" parent="." instance=ExtResource("2_ng4h6")]
 position = Vector2(128, 128)
 roomDescription = "You found a secret room."
-canEast = false
-canSouth = false
 
 [node name="room 6" parent="." instance=ExtResource("2_ng4h6")]
 position = Vector2(64, 128)
 roomDescription = "You found a secret room."
-canNorth = false
-canSouth = false
 
 [node name="room 7" parent="." instance=ExtResource("2_ng4h6")]
 position = Vector2(0, 128)
 roomDescription = "You found a secret room."
-canWest = false
-canSouth = false
 
 [node name="Bed" parent="room 7" instance=ExtResource("5_q8c0c")]
 position = Vector2(8, 8)
@@ -68,18 +57,14 @@ position = Vector2(8, 8)
 [node name="room 9" parent="." instance=ExtResource("2_ng4h6")]
 position = Vector2(704, 448)
 roomDescription = "You found a secret room."
-canWest = false
-canSouth = false
 
 [node name="room 8" parent="." instance=ExtResource("2_ng4h6")]
 position = Vector2(0, 64)
 roomDescription = "You found a secret room."
-canWest = false
-canEast = false
 
 [node name="Exit" parent="room 8" instance=ExtResource("7_6lhn8")]
 position = Vector2(8, 8)
-target = "MansionEntry"
+target = "CastleEntry"
 label = "a fence door with a mansion behind"
 
 [node name="Pickup" parent="room 8" instance=ExtResource("4_eqskp")]

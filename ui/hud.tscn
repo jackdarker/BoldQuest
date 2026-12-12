@@ -155,29 +155,27 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Daylight"
 
+[node name="Map" parent="HBoxContainer/LeftPanel/MarginContainer/VBoxContainer2" instance=ExtResource("4_1v5rv")]
+layout_mode = 2
+
 [node name="TabContainer" type="TabContainer" parent="HBoxContainer/LeftPanel/MarginContainer/VBoxContainer2"]
 layout_mode = 2
 size_flags_vertical = 3
-current_tab = 2
+current_tab = 0
 
 [node name="Stats" parent="HBoxContainer/LeftPanel/MarginContainer/VBoxContainer2/TabContainer" instance=ExtResource("2_276te")]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="Map" parent="HBoxContainer/LeftPanel/MarginContainer/VBoxContainer2/TabContainer" instance=ExtResource("4_1v5rv")]
+[node name="Inv" parent="HBoxContainer/LeftPanel/MarginContainer/VBoxContainer2/TabContainer" instance=ExtResource("5_1v5rv")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="Inv" parent="HBoxContainer/LeftPanel/MarginContainer/VBoxContainer2/TabContainer" instance=ExtResource("5_1v5rv")]
-layout_mode = 2
-metadata/_tab_index = 2
-
 [node name="Outfit" parent="HBoxContainer/LeftPanel/MarginContainer/VBoxContainer2/TabContainer" instance=ExtResource("5_1v5rv")]
 visible = false
 layout_mode = 2
-metadata/_tab_index = 3
+metadata/_tab_index = 2
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="HBoxContainer/LeftPanel/MarginContainer/VBoxContainer2"]
 layout_mode = 2

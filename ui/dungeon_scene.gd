@@ -9,14 +9,12 @@ class_name DungeonScene extends NavigationScene
 ## display a map of the dungeon
 ## buttons to navigate 4 directions + up/down
 
-#var player_pos:Vector3i	# the dungeon-tile the player is currently
-#var map_data:DungeonMap
 var moveCB:Callable	#if a move fails, run this
 var _defeated:bool=false
-var map_data:=""	#needs to point to map
-#var player_pos:DungeonRoom	#actual room in the map
 var prev_pos:String
 var lastInteracted:String
+
+var floorID:=""	## ID of the map
 
 func setupScene():
 	super()
@@ -25,6 +23,8 @@ func setupScene():
 	DefExt.on_setupScene()
 	scene_ext.push_front(DefExt)
 	Global.World.on_enter_room.connect(_teleport)
+	var floor=Global.World.floorDict[floorID]
+	floor.beforeEnter()
 
 func enterScene():
 	super()

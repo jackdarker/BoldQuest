@@ -9,8 +9,7 @@ var state:int=0
 
 func on_setupScene():
 	Global.pc.location="CastleEntry" #TODO
-	#parent_scene.player_pos=Global.World.getRoomByID("CastleEntry")
-	#assert(parent_scene.player_pos!=null)
+	parent_scene.floorID="map_castle"
 	pass
 
 func on_enterScene():

@@ -63,7 +63,7 @@ enum HUDPANEL {Menu=0, Left=1, Center=2, Choice=3}
 @onready var ui_time=$HBoxContainer/LeftPanel/MarginContainer/VBoxContainer2/time_left
 @onready var playerHud=$HBoxContainer/LeftPanel/MarginContainer/VBoxContainer2/TabContainer/Stats
 @onready var hudCenter=$HBoxContainer/Panel/Center
-@onready var map=$HBoxContainer/LeftPanel/MarginContainer/VBoxContainer2/TabContainer/Map
+@onready var map=$HBoxContainer/LeftPanel/MarginContainer/VBoxContainer2/Map
 @onready var inv=$HBoxContainer/LeftPanel/MarginContainer/VBoxContainer2/TabContainer/Inv
 @onready var outfit=$HBoxContainer/LeftPanel/MarginContainer/VBoxContainer2/TabContainer/Outfit
 

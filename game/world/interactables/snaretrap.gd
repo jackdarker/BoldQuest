@@ -3,8 +3,8 @@ class_name SnareTrap extends RoomInteractable
 ## the trap triggers automatically, the game fires event onEnterRoom and forces a struggle-task on the player
 
 var timeSinceDefused:=0
-@export var primeTime:=60*60
-@export var maxThoughness:=100
+@export var primeTime:=60*60	## delay in min. until the trap is re-armed
+@export var maxThoughness:=100	## how though it is to escape from the trap
 var thougness:=0
 
 var wrefVictim:WeakRef=null
