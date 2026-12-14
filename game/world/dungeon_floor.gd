@@ -24,13 +24,29 @@ func _ready() -> void:
 func getMob(mobID:String)->Character:
 	return(GR.getUniqueCharacter(mobID))
 
+func getMobs()->Array[Character]:
+	var _Mobs:Array[Character]=[]
+	for mobid in Mobs:
+		var _Mob=GR.getUniqueCharacter(mobid)
+		_Mobs.push_back(_Mob)
+	return _Mobs
+
+func getRoomIds()->Array:
+	var _ids:Array=getRooms().map(func(x):return(x.roomID))
+	return _ids
+
 func processTime(_dt:int):
 	for mobid in Mobs:
 		GR.getUniqueCharacter(mobid).processTime(_dt)
 	for room in getRooms():
 		room.processTime(_dt)	
 
-
+func getRoomByCell(cell:Vector2i)->Variant:
+	for r:DungeonRoom in getRooms():
+		if(r.getCell()==cell):
+			return r
+	return null
+		
 func getRooms()->Array[DungeonRoom]:
 	var result:Array[DungeonRoom] = []
 	

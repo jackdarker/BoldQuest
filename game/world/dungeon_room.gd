@@ -94,9 +94,7 @@ func getInteractables(InteractableID:String, _char:Character=Global.pc)->Array:
 
 func getMobs()->Array[Character]:
 	var _Mobs:Array[Character]=[]
-	var _Mob
-	for mobid in getFloor().Mobs:
-		_Mob=GR.getUniqueCharacter(mobid)
+	for _Mob in getFloor().getMobs():
 		if (roomID==_Mob.location):
 			_Mobs.push_back(_Mob)
 	return(_Mobs)
@@ -104,8 +102,9 @@ func getMobs()->Array[Character]:
 func processTime(_dt:int):
 	var _mobsOld=get_children().filter(func(x):return(x is NPCIcon))
 	var _mobsHere=[]
-	for mobID in getFloor().Mobs:
-		var _mob=GR.getUniqueCharacter(mobID)
+	if(getFloorID()!="map_castle"):
+		return
+	for _mob in getFloor().getMobs():
 		if(_mob.location==roomID):
 			_mobsHere.push_back(_mob)
 	var _mobsNew=[]
@@ -148,9 +147,9 @@ func getScene()->Node:
 		myParent = myParent.get_parent()
 	return myParent
 
-## returns coordinated of the room on the floor
-func getCell() -> Vector2:		#TODO why global_position?
-	return Vector2(round(position.x / GameWorld.GRID), round(position.y / GameWorld.GRID))
+## returns coordinated (dividd by gridsize !) of the room on the floor
+func getCell() -> Vector2i:		#TODO why global_position?
+	return Vector2i(round(position.x / GameWorld.GRID), round(position.y / GameWorld.GRID))
 
 func has_door(d: int) -> bool:
 	return (doors & d) != 0

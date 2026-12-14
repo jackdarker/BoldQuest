@@ -9,8 +9,8 @@ class_name GameWorld extends Node2D
 # this will force recreation when the player visits the map again
 # scraping is triggered when switching floor
 
-enum Direction {NORTH=1, EAST=2, SOUTH=4,WEST=8}
-const AllDirections=[Direction.WEST, Direction.NORTH, Direction.EAST, Direction.SOUTH]
+enum Direction {NORTH=1, EAST=2, SOUTH=4,WEST=8, NORTHEAST=3,SOUTHEAST=6,NORTHWEST=9,SOUTHWEST=12 }	# bitcoded
+const AllDirections=[Direction.WEST, Direction.NORTH, Direction.EAST, Direction.SOUTH] # for playernav. only this directions
 const GRID:int=64	#room to room grid
 const HIGHLIGHT:=Color.CHOCOLATE
 
@@ -25,6 +25,14 @@ static func getOppositeDir(theDir):
 		return Direction.WEST
 	if(theDir == Direction.SOUTH):
 		return Direction.NORTH
+	if(theDir == Direction.SOUTHWEST):
+		return Direction.NORTHEAST
+	if(theDir == Direction.SOUTHEAST):
+		return Direction.NORTHWEST
+	if(theDir == Direction.NORTHWEST):
+		return Direction.SOUTHEAST
+	if(theDir == Direction.NORTHEAST):
+		return Direction.SOUTHWEST
 	return -1
 	
 static func DirVector(d: int) -> Vector2i:
@@ -33,6 +41,10 @@ static func DirVector(d: int) -> Vector2i:
 		Direction.EAST: return Vector2i(1*GRID, 0)
 		Direction.SOUTH: return Vector2i(0, -1*GRID)
 		Direction.WEST: return Vector2i(-1*GRID, 0)
+		Direction.NORTHWEST: return Vector2i(-1*GRID, -1*GRID)
+		Direction.NORTHEAST: return Vector2i(1*GRID, -1*GRID)
+		Direction.SOUTHWEST: return Vector2i(-1*GRID, 1*GRID)
+		Direction.SOUTHEAST: return Vector2i(1*GRID, 1*GRID)
 	return Vector2i.ZERO
 
 static func DirLabel(d: int) -> String:
@@ -41,6 +53,10 @@ static func DirLabel(d: int) -> String:
 		Direction.EAST: return "east"
 		Direction.SOUTH: return "south"
 		Direction.WEST: return "west"
+		Direction.NORTHWEST: return "northwest"
+		Direction.SOUTHWEST: return "southwest"
+		Direction.NORTHEAST: return "northeNORTH"
+		Direction.SOUTHEAST: return "southeast"
 	return "?"
 
 var roomScene = preload("res://game/world/dungeon_room.tscn")
@@ -181,7 +197,6 @@ func getConnectedRooms(roomid: String)->Array:
 
 func registerRoom(floorid, room:DungeonRoom):
 	var pos:Vector2 = room.getCell()
-	
 	if(hasRoom(floorid, pos)):
 		Log.error("Map Error: there is already a room at cell "+str(pos)+" floor: "+str(floorid)+" roomid: "+str(room.roomID))
 		room.queue_free()

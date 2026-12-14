@@ -65,6 +65,7 @@ func _prepPieces()->Array[DungeonRoom]:
 				p.roomDescription="some room"
 		if(i>0):
 			p.roomID=self.ID+"@"+p.roomID
+		p.name=p.roomName	#Hack: dont autogenerate node-name as load does not recover them @Node2D@22 -> _Node2D_22
 		pieces.push_back(p)
 	return pieces
 
@@ -77,10 +78,28 @@ func beforeEnter():
 	if(get_children().size()<=0):
 		var pieces=_prepPieces()
 		var _b=DungeonBuilder.new()
-		_b.build(self,pieces,RandomNumberGenerator.new())
+		_b.build(self,pieces,GR.rng)
 		for _r in _b.grid.keys():
 			add_child(_b.grid[_r])
 		for _p in pieces:
 			if(!_p.placed):
 				_p.free() 
 		Global.World.setupMap(self.ID)
+
+func processTime(_dt:int):
+	super(_dt)
+	if(self.Mobs.size()<=2):
+		var _char= GR.createCharacter("Lizardman")
+		_char.uniqueID+=str(GR.generateUniqueID())
+		GR.addCharacterAsUnique(_char)
+		var r_pool:=[]
+		var player_cell=Global.World.getRoomByID(Global.pc.location)
+		for _r in self.getRooms():
+			if(player_cell.getCell()-_r.getCell()).abs()<Vector2i(1,1):
+				continue
+			r_pool.push_back(_r)
+		if(r_pool.size()>0):
+			var _r =r_pool[GR.rng.randi_range(0, r_pool.size() - 1)]
+			_char.location=_r.roomID
+			Mobs.push_back(_char.uniqueID)
+			Global.hud.say(_char.ID +" appeared in "+_r.roomID)

@@ -12,6 +12,8 @@ signal loadingFinished
 signal moduleFlagChanged(module:String, flag:String, newvalue:Variant)
 var modules: Dictionary [String,Module]= {}
 
+var rng := RandomNumberGenerator.new()	## use this for randomnes-operation in world-building
+
 var flags = {}
 var flagsCache = null
 var moduleFlags = {}
@@ -50,6 +52,11 @@ func generateUniqueID():
 	currentUniqueID += 1
 	return currentUniqueID - 1
 
+## use this to initialise global random-generator to certain state
+func initRng(seed:int,state:int):
+	rng.seed = seed
+	rng.state = state
+
 var totalStages = 10.0	#TODO
 func registerEverything():
 	#createLoadLockFile()
@@ -70,6 +77,7 @@ func registerEverything():
 #region save/load
 func loadData(data):
 	currentUniqueID=data["uid"]
+	initRng(int(str(data["rng"]["seed"])),int(str(data["rng"]["state"])))
 	#cleanout all present flags
 	var _moduleFlags={}
 	#for each loaded module restore saved flags
@@ -81,8 +89,8 @@ func loadData(data):
 	
 	# player-charater is handled in main_scene!
 	characterInstances={}	#make sure to flush outdated chars
-	for _charID in data["uniqueChars"]:
-		var _char=GR.createCharacter(_charID)	#instead of just constructing Character+loadData recreate from specific script
+	for _charID in data["uniqueChars"]:	#_charID is UniqueID {"Lizard7:{"id":Lizard,...
+		var _char=GR.createCharacter(data["uniqueChars"][_charID]["id"])	#instead of just constructing Character+loadData recreate from specific script
 		if (_char):	#TODO version-fixing of renamed/altered chars
 			_char.loadData(data["uniqueChars"][_charID])
 			characterInstances[_charID]=_char
@@ -91,6 +99,7 @@ func saveData()->Variant:
 	var data:Dictionary ={
 		"uid":currentUniqueID,
 		"uniqueChars":{},
+		"rng": {"seed": str(rng.seed), "state": str(rng.state)},
 	}
 	for flagid in flags.keys():	#Todo there could be colliding moduleid with flagid
 		data[flagid]=flags[flagid]
@@ -666,12 +675,13 @@ func registerCharacter(moduleID:String,path: String):
 	var itemObject = item.new()
 	characters[itemObject.ID] = item
 
+## this will create a new instance unless ID is a UniqueID
 func createCharacter(ID: String)->Character:
+	if characterInstances.has(ID):
+		return characterInstances[ID]
 	if(!characters.has(ID)):
 		Log.error("ERROR: character with the ID "+ID+" wasn't found")
 		return null
-	if characterInstances.has(ID):
-		return characterInstances[ID]
 	var newItem:Character = characters[ID].new()
 	
 	return newItem
