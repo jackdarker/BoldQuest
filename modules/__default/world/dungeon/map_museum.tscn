@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cp6gu23yitpy8" path="res://game/world/interactables/lootcontainer.tscn" id="5_6lhn8"]
 [ext_resource type="PackedScene" uid="uid://dai7o0pgvccq1" path="res://game/world/interactables/bed.tscn" id="5_q8c0c"]
 [ext_resource type="PackedScene" uid="uid://b37lrja0bpjtm" path="res://game/world/interactables/exit.tscn" id="7_6lhn8"]
-[ext_resource type="Script" uid="uid://cs4dkxf1ebhpp" path="res://modules/__default/item/shirt.gd" id="7_q8c0c"]
+[ext_resource type="Script" uid="uid://cs4dkxf1ebhpp" path="res://modules/__default/item/upperwear/shirt.gd" id="7_q8c0c"]
 
 [node name="map_museum" type="Node2D"]
 script = ExtResource("1_e8yod")

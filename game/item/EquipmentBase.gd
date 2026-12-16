@@ -29,11 +29,11 @@ func canDo(action,target)->Result:
 func doAction(action:String,target):
 	if(action=="equip"):
 		if target is Character:
-			target.outfit.addItem(self)
+			return target.outfit.addItem(self)
 	if(action=="unequip"):
 		if target is Character:
-			target.outfit.removeItem(self.getID())	
-
+			return target.outfit.removeItem(self.getID())
+	return Result.create(false,"")
 
 func isEquipped()->bool:
 	return equipped
@@ -73,3 +73,12 @@ func getDurability()->float:
 func modifyDurability(value:float):
 	if(durability>-2):
 		durability=max(0,durability+value)
+
+func saveData()->Variant:
+	var data =super()
+	data["equ"]=equipped
+	return data
+
+func loadData(data:Dictionary):
+	super(data)
+	equipped=data["equ"]

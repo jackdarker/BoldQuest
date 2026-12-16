@@ -18,6 +18,13 @@ func _init()-> void :
 		]
 	items = [
 		"res://modules/__default/item",
+		"res://modules/__default/item/food",
+		"res://modules/__default/item/lowerwear",
+		"res://modules/__default/item/upperwear",
+		"res://modules/__default/item/material",
+	]
+	curses = [
+		"res://modules/__default/curse/"
 	]
 	recipes = [
 		"res://modules/__default/recipe",

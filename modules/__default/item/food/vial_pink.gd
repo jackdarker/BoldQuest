@@ -31,4 +31,5 @@ func doAction(action:String,target):
 		if target is Character:
 			pass
 		self.destroyMe()
+	return Result.create(true,"")
 	

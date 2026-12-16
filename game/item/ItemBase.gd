@@ -87,8 +87,8 @@ func getPossibleActions():
 func canDo(_action:String,_target:Character)->Result:
 	return (Result.create(false,""))
 
-func doAction(_action:String,_target:Character):
-	pass
+func doAction(_action:String,_target:Character)->Result:
+	return Result.create(false,"")
 
 func getPrice():
 	return 30
@@ -121,9 +121,14 @@ func getCharges():
 func getDamageRange():
 	return [20, 40]
 
-func loadData(data):
+func loadData(data:Dictionary):
 	amount=data["cnt"]
-	pass
+	if data.has("curse"):
+		for item in data["curse"].values():
+			var _item=Curse.new()	#TODO there will never be different curse-class
+			_item.loadData(item)
+			bonus.push_back(_item)
+			_item.relinkItem(self)
 			
 func saveData()->Variant:
 	var data ={	
@@ -134,4 +139,10 @@ func saveData()->Variant:
 		"ID": ID,
 		"cnt": amount,
 	}
+	data["curse"]={}
+	var i:int=0
+	for curse in bonus:
+		if(curse is Curse):
+			data["curse"][str(i)]=curse.saveData()
+		i+=1
 	return(data)

@@ -1,5 +1,8 @@
 class_name CurseEffect extends Object
 
+var uniqueID:int = -1
+var ID:String = "Unknown"
+
 func _init():
 	pass
 
@@ -18,3 +21,14 @@ func get_desc():
 	
 func apply(unapply:bool=false):
 	pass # //override to do something!
+
+func saveData()->Variant:
+	var data ={	
+		"UID":uniqueID,
+		"ID":ID,
+	}
+	return data
+
+func loadData(data:Dictionary):
+	uniqueID=data["UID"]
+	ID=data["ID"]

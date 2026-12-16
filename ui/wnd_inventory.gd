@@ -52,9 +52,10 @@ func _item_selected(ID):
 		_bt.pressed.connect(doAction.bind(_item,_action.name))
 		%list_actions.add_child(_bt)
 
-func doAction(_item,_name):
-	_item.doAction(_name,self.character)
+func doAction(_item:ItemBase,_name):
+	var _res:=_item.doAction(_name,self.character)
 	update_list()
+	%lb_desc.text=_res.Msg
 	
 	
 func _on_bt_back_pressed() -> void:

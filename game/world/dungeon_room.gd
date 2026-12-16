@@ -152,4 +152,4 @@ func getCell() -> Vector2i:		#TODO why global_position?
 	return Vector2i(round(position.x / GameWorld.GRID), round(position.y / GameWorld.GRID))
 
 func has_door(d: int) -> bool:
-	return (doors & d) != 0
+	return ((doors & d) != 0)

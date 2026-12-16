@@ -31,8 +31,8 @@ class_name Curse extends Object
  #
 # //hidden 0 = visible, 1= name=???, 2= , 4= hidden
 var hidden:int=0
-var trigger
-var list:Array
+var trigger	# when the curseeffects get activated
+var list:Array[CurseEffect]	# list of curseeffects
 
 var wrefItem:WeakRef=null 
 var item:ItemBase:
@@ -49,7 +49,7 @@ func configureCurse(_item:ItemBase,_trigger:CurseTrigger,curses:Array[CurseEffec
 		self.trigger = _trigger
 		self.list=curses
 		_item.bonus.push_back(self)
-		self._relinkItems(_item);
+		self.relinkItem(_item);
 		#todo: basePrice if bonus/curse is hidden; if bonus/curse is known, increase/lower price; if bonus/curse is not fully known, increase price slightly 
 		#item.price=item.basePrice*(1+item.bonus.length);
 		#item._updateId();
@@ -57,11 +57,32 @@ func configureCurse(_item:ItemBase,_trigger:CurseTrigger,curses:Array[CurseEffec
 	#toJSON(){return window.storage.Generic_toJSON("Curse", self); }
 	#static fromJSON(value){let x=window.storage.Generic_fromJSON(Curse, value.data);return(x);}
 
-func _relinkItems(parent):
+## call after creation to restore references
+func relinkItem(parent):
 	item=parent
 	self.trigger.curse=self;
 	for n in self.list:
 		n.curse=self;
+
+func saveData()->Variant:
+	var data ={	
+		"hidden":hidden,
+		"trigger":trigger.saveData(),
+	}
+	var _list=[]
+	for item in list:
+		_list.push_back(item.saveData())
+	data["list"]=_list	
+	return data
+
+func loadData(data:Dictionary):
+	hidden=data["hidden"]
+	trigger=GR.createCurseTrigger(data["trigger"]["ID"])	#TODO this fails if module is not present anymore
+	trigger.loadData(data["trigger"])
+	for item in data["list"]:
+		var eff=GR.createCurseEffect(item.ID)
+		eff.loadData(item)
+		list.push_back(eff)
 
 func onEquip():
 	if(self.trigger.onEquip()): 

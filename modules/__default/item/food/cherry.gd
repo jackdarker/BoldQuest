@@ -2,22 +2,21 @@ extends ItemBase
 
 func _init():
 	super()
-	ID="gel_green"
-	tags.push_back(ItemTagEnum.Ingredient_Craft)
+	ID="cherry"
+	tags.push_back(ItemTagEnum.Consumable)
 
 func getName()->String:
-	return "green gel"
+	return "cherry"
 
 func getDescription()->String:
-	return "Some suspicious green slime."
+	return "Some cherrys"
 
 func getInventoryImage():
-	return "res://assets/images/items/Gel_S_Green.svg"
+	return "res://assets/images/items/Fruit_Cherry.svg"
 
 func getPossibleActions():
 	return [ 
 		{	"name": "eat",
-			"scene": "UseItemLikeInCombatScene",
 			"description": "eat it",
 		}]
 		
@@ -30,6 +29,7 @@ func canDo(action,_target)->Result:
 func doAction(action:String,target):
 	if(action=="eat"):
 		if target is Character:
-			var _eff=GR.createEffect("eff_nausea")
-			_eff.applyTo(target)
+			pass
 		self.destroyMe()
+	return Result.create(true,"")
+	

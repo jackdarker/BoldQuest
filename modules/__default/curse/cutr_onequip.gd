@@ -3,6 +3,7 @@ class_name Cutr_Onequip extends CurseTrigger
 var minItems:int=0
 
 func _init():
+	ID="cutr_onequip"
 	self.minItems=0 #//if 0 always trigger onEquip
 
 func get_desc():
@@ -23,3 +24,12 @@ func onTimeChange(_time):
 	#	if(self.minItems<=0) return(false);
 	#	return(self.onEquip());
 	return false
+
+func saveData()->Variant:
+	var data =super()
+	data["minitems"]=minItems
+	return data
+
+func loadData(data:Dictionary):
+	super(data)
+	minItems=data["minitems"]

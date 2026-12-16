@@ -70,7 +70,7 @@ func _solve() -> void:
 		var unplaced:=0
 		for p in pieces:
 			if p.placed and not _open_sockets(p).is_empty():
-				solvable.append(p)
+				solvable.append(p) # placed tiles with unused doors
 			if !p.placed:
 				unplaced+=1
 		if(unplaced<=0):
@@ -101,7 +101,7 @@ func _solve() -> void:
 		chosen.placed = true
 		grid[tgt] = chosen
 		if debug:
-			print("%s -> %s from %s at %s" % [chosen.id, GameWorld.DirLabel(d), target.roomID, tgt])
+			print("%s -> %s from %s at %s" % [chosen.roomID, GameWorld.DirLabel(d), target.roomID, tgt])
 
 ## are all mandatory pieces placed
 func _mandatory_placed() -> bool:
@@ -140,13 +140,13 @@ func _candidates(tgt: Vector2i, d: int, forbid_closing: bool, full: bool) -> Arr
 	var out: Array[DungeonRoom] = []
 	for p in pieces:
 		if p.placed or not p.has_door(GameWorld.getOppositeDir(d)):
-			continue
+			continue	# skip if placed or has no proper door
 		if forbid_closing and _door_count(p) == 1 and not p.mandatory:
-			continue
+			continue # skip if this has only 1 door but there are multiple, optional fitting tiles left
 		if not _allowed(p, tgt):
 			continue
 		if full and not _doors_line_up(p, tgt):
-			continue
+			continue # skip if not all doors line up
 		out.append(p)
 	return out
 

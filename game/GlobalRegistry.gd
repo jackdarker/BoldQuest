@@ -26,6 +26,8 @@ var events: Dictionary = {}		#see ES !
 
 var items: Dictionary = {}
 var itemsByTag: Dictionary = {}
+var curseTriggers: Dictionary = {}
+var curseEffects: Dictionary = {}
 
 var loottables: Dictionary = {}
 
@@ -494,6 +496,48 @@ func createItem(ID: String)->ItemBase:
 	
 func getItemIDs()->Array:
 	return items.keys()
+#endregion
+
+#region curses
+# registers effects & triggers
+func registerCurse(moduleID:String,path: String):
+	#-------------------------------------------------------------------
+	#if path is dir, import dir
+	if(DirAccess.dir_exists_absolute(path)):
+		for file in DirAccess.get_files_at(path):
+			if file.get_extension().to_lower()=="gd" || file.get_extension().to_lower()=="gdc" :
+				registerCurse(moduleID,path.path_join(file))
+		return
+	#-------------------------------------------------------------------
+	var item = load(path)
+	var itemObject = item.new()
+	if(itemObject is CurseEffect):
+		curseEffects[itemObject.ID] = item
+	elif(itemObject is CurseTrigger):
+		curseTriggers[itemObject.ID] = item
+	else:
+		Log.error("ERROR: Not a curseEffect or Trigger: "+itemObject.ID)
+		
+func createCurseEffect(ID: String)->CurseEffect:
+	if(!curseEffects.has(ID)):
+		Log.error("ERROR: curseEffect with the ID "+ID+" wasn't found")
+		return null
+	var newItem = curseEffects[ID].new()
+	return newItem
+
+func createCurseTrigger(ID: String)->CurseTrigger:
+	if(!curseTriggers.has(ID)):
+		Log.error("ERROR: curseTrigger with the ID "+ID+" wasn't found")
+		return null
+	var newItem = curseTriggers[ID].new()
+	return newItem
+
+func getCurseEffectIDs()->Array:
+	return curseEffects.keys()
+	
+func getCurseTriggersIDs()->Array:
+	return curseTriggers.keys()
+	
 #endregion
 
 #region Recipes

@@ -4,6 +4,7 @@ var RoomScene=load("res://game/world/dungeon_room.tscn")
 var LootScene=load("res://game/world/interactables/lootcontainer.tscn")
 var ExitScene=load("res://game/world/interactables/exit.tscn")
 var BedScene=load("res://game/world/interactables/bed.tscn")
+var AltarScene=load("res://game/world/interactables/altar.tscn")
 
 func _prepPieces()->Array[DungeonRoom]:
 	var pieces:Array[DungeonRoom]=[]
@@ -18,6 +19,8 @@ func _prepPieces()->Array[DungeonRoom]:
 				var exit:RoomExit=ExitScene.instantiate()
 				exit.target="MuseumEntry"
 				p.add_child(exit)
+				var altar:Altar=AltarScene.instantiate()
+				p.add_child(altar)
 			1:
 				p.doors=GameWorld.Direction.EAST | GameWorld.Direction.WEST 
 				p.roomID="Gallery"
@@ -55,6 +58,7 @@ func _prepPieces()->Array[DungeonRoom]:
 				p.roomID="StorageRoom"+str(i)
 				p.roomName=p.roomID
 				p.roomDescription=p.roomID
+				p.doors=GameWorld.Direction.SOUTH
 				var lootc:LootContainer=LootScene.instantiate()
 				lootc.lootTableID="loot_museum"
 				p.add_child(lootc)

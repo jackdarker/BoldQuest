@@ -37,9 +37,9 @@ static func getOppositeDir(theDir):
 	
 static func DirVector(d: int) -> Vector2i:
 	match d:
-		Direction.NORTH: return Vector2i(0, 1*GRID)
+		Direction.NORTH: return Vector2i(0, -1*GRID)
 		Direction.EAST: return Vector2i(1*GRID, 0)
-		Direction.SOUTH: return Vector2i(0, -1*GRID)
+		Direction.SOUTH: return Vector2i(0, 1*GRID)
 		Direction.WEST: return Vector2i(-1*GRID, 0)
 		Direction.NORTHWEST: return Vector2i(-1*GRID, -1*GRID)
 		Direction.NORTHEAST: return Vector2i(1*GRID, -1*GRID)

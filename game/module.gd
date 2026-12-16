@@ -7,6 +7,7 @@ var scenes = []
 var scene_ext = []
 var map_floors = []
 var items = []
+var curses = []
 var events = []
 var effects = []
 var skills = []
@@ -39,6 +40,9 @@ func register():
 	
 	for item in items:
 		GR.registerItem(ID,GR.module_basepath(item))
+
+	for curse in curses:
+		GR.registerCurse(ID,GR.module_basepath(curse))
 	
 	for map in map_floors:
 		GR.registerMapFloor(ID,GR.module_basepath(map))

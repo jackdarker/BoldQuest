@@ -63,10 +63,10 @@ func _item_selected(ID):
 	%menu.position=get_global_mouse_position()
 	%menu.visible=true
 
-func doAction(_item,_name):
-	_item.doAction(_name,self.character)
+func doAction(_item:ItemBase,_name):
+	var res:=_item.doAction(_name,self.character)
 	update_list()
-
+	Global.hud.say(res.Msg)
 
 func _on_menu_index_pressed(index: int) -> void:
 	var _data=%menu.get_item_metadata(index)

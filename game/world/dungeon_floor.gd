@@ -81,6 +81,8 @@ func saveData()->Variant:
 		"floorName":floorName,
 		"ID": ID,
 		"Mobs": Mobs,
+		"randomiized":randomized,
+		"reuse":reuse
 	}
 	return(data)
 

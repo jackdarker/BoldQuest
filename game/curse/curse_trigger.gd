@@ -2,6 +2,9 @@ class_name CurseTrigger extends Object
 
 # each curse has a trigger that evaluates if the curse gets triggered
 
+var uniqueID:int = -1
+var ID:String = "Unknown"
+
 func _init():
 	pass
 
@@ -23,3 +26,14 @@ func onTimeChange(_time):
 	
 func get_desc():
 	return("")
+
+func saveData()->Variant:
+	var data ={	
+		"UID":uniqueID,
+		"ID":ID,
+	}
+	return data
+
+func loadData(data:Dictionary):
+	uniqueID=data["UID"]
+	ID=data["ID"]
