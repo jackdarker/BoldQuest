@@ -13,7 +13,7 @@ var force_exit:=false	## extension might call this to force return to previous s
 func _ready() -> void:
 	enterScene()
 
-#override this
+# override this
 func setupScene():
 	scene_ext=GR.getSceneExtensions(self.sceneID,self)
 	for ext in scene_ext:

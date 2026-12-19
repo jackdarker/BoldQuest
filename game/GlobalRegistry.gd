@@ -13,6 +13,7 @@ signal moduleFlagChanged(module:String, flag:String, newvalue:Variant)
 var modules: Dictionary [String,Module]= {}
 
 var rng := RandomNumberGenerator.new()	## use this for randomnes-operation in world-building
+#todo should we just use @Globascope.seed instead?
 
 var flags = {}
 var flagsCache = null

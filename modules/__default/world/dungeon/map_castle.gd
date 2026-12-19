@@ -5,8 +5,19 @@ var LootScene=load("res://game/world/interactables/lootcontainer.tscn")
 var ExitScene=load("res://game/world/interactables/exit.tscn")
 var BedScene=load("res://game/world/interactables/bed.tscn")
 var AltarScene=load("res://game/world/interactables/altar.tscn")
+var DispenserScene=load("res://game/world/interactables/dispenser.tscn")
 
 func _prepPieces()->Array[DungeonRoom]:
+	# Todo place in mainscene?
+	var FluidMap:Dictionary=GR.getModuleFlag("Default","FluidMap",{})
+	if FluidMap.is_empty():
+		var colors:=["fluid_red","fluid_blue"]
+		var fluids:=["eff_arousable","eff_nausea"]
+		fluids.shuffle()
+		for i in colors.size():
+			FluidMap[colors[i]]=fluids[i]
+		GR.setModuleFlag("Default","FluidMap",FluidMap)
+	
 	var pieces:Array[DungeonRoom]=[]
 	for i in 20:
 		var p=RoomScene.instantiate()
@@ -21,6 +32,8 @@ func _prepPieces()->Array[DungeonRoom]:
 				p.add_child(exit)
 				var altar:Altar=AltarScene.instantiate()
 				p.add_child(altar)
+				var disp:Dispenser=DispenserScene.instantiate()
+				p.add_child(disp)
 			1:
 				p.doors=GameWorld.Direction.EAST | GameWorld.Direction.WEST 
 				p.roomID="Gallery"
@@ -89,6 +102,7 @@ func beforeEnter():
 			if(!_p.placed):
 				_p.free() 
 		Global.World.setupMap(self.ID)
+		Global.pc.inventory.addItem(GR.createItem("vial"))
 
 func processTime(_dt:int):
 	super(_dt)

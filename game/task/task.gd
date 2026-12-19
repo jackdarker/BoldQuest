@@ -17,7 +17,7 @@ func get_tooltip()->String:
 	return ""
 
 var wrefCharacter:WeakRef
-var char:Character:
+var char:Character:  ## character that initiates the task
 	set(value):
 		wrefCharacter=weakref(value)
 	get:
@@ -27,7 +27,7 @@ var char:Character:
 			return null
 
 var wrefCharacterB:WeakRef
-var charB:Character:
+var charB:Character:	## second characer involved in task (as target)
 	set(value):
 		wrefCharacterB=weakref(value)
 	get:

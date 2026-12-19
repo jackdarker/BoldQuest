@@ -1,12 +1,14 @@
 class_name ItemTagEnum extends Object
 
 const QuestItem= 3
+const Puddle= 4	# a pudle of fluid substance; can only be carried in vessel
 const Weapon_Melee=103
 const Weapon_Ranged=104
 const Weapon_Throw=105
 const Shield=106
 const Tool=200
 const Tool_Cut=201
+const Tool_Vessel=202
 const Consumable = 300
 const Ingredient = 400
 const Ingredient_Craft = 401

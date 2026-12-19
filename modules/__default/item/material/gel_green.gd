@@ -27,7 +27,7 @@ func canDo(action,_target)->Result:
 	else:
 		return (Result.create(false,""))
 
-func doAction(action:String,target):
+func doAction(action:String,target)->Result:
 	if(action=="eat"):
 		if target is Character:
 			var _eff=GR.createEffect("eff_nausea")

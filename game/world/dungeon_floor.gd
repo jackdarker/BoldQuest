@@ -12,7 +12,7 @@ class_name DungeonFloor extends Node2D
 @export var randomized:=false
 @export var reuse:=true	## Usually a floor will not be re-created unless reuse=false
 
-var Mobs:Array[String]=[]
+var Mobs:Array=[]	#Array[String] #HACK: use untyped array or set fails when loading  https://github.com/godotengine/godot/issues/58285
 
 func _ready() -> void:
 	add_to_group("Persist") # Because the fllors are created dynaical, we need to add group per code

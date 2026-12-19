@@ -24,6 +24,7 @@ func get_buttons(menuid:String,buttons:Array):
 			Global.hud.say("And who are you?",NPC_Format)
 			buttons.push_back(Button_Config.new("Introduce yourself","",cb_menu("introduce",true)))
 		else:
+			parent_scene.chars[1].getStat(StatEnum.Attitude).modify(-50)
 			Global.hud.say("Hi,I am "+parent_scene.chars[0].getName())
 			buttons.push_back(Button_Config.new("I have to leave","",cb_menu("leave",true)))
 	if(menuid=="introduce"):

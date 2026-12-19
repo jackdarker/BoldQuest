@@ -4,7 +4,7 @@ class_name LootContainer extends RoomInteractable
 @export var lootTableID="loot_museum"
 
 var timeSinceLooted:=-1
-var loot:Array=[]
+var loot:Array=[]	#hack untyped array for load
 
 func _ready() -> void:
 	super()

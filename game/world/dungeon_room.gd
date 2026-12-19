@@ -73,6 +73,7 @@ func getInteractables(InteractableID:String, _char:Character=Global.pc)->Array:
 	var tmpActions
 	var objects = get_children().filter(func(x): return (x is RoomInteractable && x.get_hidden()==0))
 	if(InteractableID==""):
+		actions.push_back(TaskIdle.new())
 		for _item in objects:
 			tmpActions=_item.getAvailableActions(_char)
 			if(tmpActions.size()==0):	#no actions for interacta

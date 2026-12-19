@@ -67,6 +67,7 @@ func getFlags():
 		"Cliff_Ropes": flag(FlagType.Number),	# how many ropes are installed from bottom to up
 		"FaintMessage": flag(FlagType.Text),	#text why player fainted
 		"FatigueHigh":	flag(FlagType.Number),
+		"FluidMap":flag(FlagType.Dict),	# assignment of color to effect, see FluidBlue
 		}
 
 func initGame():

@@ -26,7 +26,7 @@ func canDo(action,target)->Result:
 	else:
 		return (Result.create(false,""))
 
-func doAction(action:String,target):
+func doAction(action:String,target)->Result:
 	if(action=="equip"):
 		if target is Character:
 			return target.outfit.addItem(self)
