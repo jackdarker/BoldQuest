@@ -7,12 +7,22 @@ func getIconOffset()->Vector2:
 	
 func getAvailableActions(_char:Character)->Array[Task]:
 	var _mob=get_parent().getFloor().getMob(ID)
+	var _tasks:Array[Task]=[]
 	if(_char.ID == _mob.ID):
-		return []
-	var _task=TaskTalk.new()
+		return _tasks
+		
+	var _task=TaskInspect.new()
+	_task.target=_mob
+	_tasks.push_back(_task)
+	if(_mob.effects.hasItemID("eff_knockedout")):
+		return _tasks	# no further attacking
+		
+	_task=TaskTalk.new()
 	_task.char=_char #Global.pc
 	_task.charB=_mob
-	var _task2=TaskAttack.new()
-	_task2.char=_char #Global.pc
-	_task2.charB=_mob
-	return [_task,_task2]
+	_tasks.push_back(_task)
+	_task=TaskAttack.new()
+	_task.char=_char #Global.pc
+	_task.charB=_mob
+	_tasks.push_back(_task)
+	return _tasks

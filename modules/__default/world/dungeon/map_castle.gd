@@ -27,13 +27,10 @@ func _prepPieces()->Array[DungeonRoom]:
 				p.roomID="CastleEntry"
 				p.roomName=p.roomID
 				p.roomDescription="Arrival Portal"
+				p.doors=GameWorld.Direction.WEST | GameWorld.Direction.SOUTH
 				var exit:RoomExit=ExitScene.instantiate()
 				exit.target="MuseumEntry"
-				p.add_child(exit)
-				var altar:Altar=AltarScene.instantiate()
-				p.add_child(altar)
-				var disp:Dispenser=DispenserScene.instantiate()
-				p.add_child(disp)
+				p.add_child(exit)				
 			1:
 				p.doors=GameWorld.Direction.EAST | GameWorld.Direction.WEST 
 				p.roomID="Gallery"
@@ -44,6 +41,8 @@ func _prepPieces()->Array[DungeonRoom]:
 				p.roomID="Chapel"
 				p.roomName=p.roomID
 				p.roomDescription=p.roomID
+				var altar:Altar=AltarScene.instantiate()
+				p.add_child(altar)
 			3:
 				p.doors=GameWorld.Direction.EAST | GameWorld.Direction.NORTH 
 				p.roomID="Smithy"
@@ -54,6 +53,8 @@ func _prepPieces()->Array[DungeonRoom]:
 				p.roomID="Apothecary"
 				p.roomName=p.roomID
 				p.roomDescription=p.roomID
+				var disp:Dispenser=DispenserScene.instantiate()
+				p.add_child(disp)
 			5,6,7,8:
 				p.roomID="Catacombs"+str(i)
 				p.roomName=p.roomID
@@ -102,22 +103,30 @@ func beforeEnter():
 			if(!_p.placed):
 				_p.free() 
 		Global.World.setupMap(self.ID)
-		Global.pc.inventory.addItem(GR.createItem("vial"))
+		Global.pc.inventory.addItem(GR.createItem("vial"))	#TODO
 
 func processTime(_dt:int):
 	super(_dt)
-	if(self.Mobs.size()<=2):
-		var _char= GR.createCharacter("Lizardman")
+	var _char
+	var _chars=["Lizardman","JellyFish","Lizardman"]
+	if(self.Mobs.size()<_chars.size()):
+		_char = GR.createCharacter(_chars[self.Mobs.size()])
 		_char.uniqueID+=str(GR.generateUniqueID())
 		GR.addCharacterAsUnique(_char)
-		var r_pool:=[]
-		var player_cell=Global.World.getRoomByID(Global.pc.location)
-		for _r in self.getRooms():
-			if(player_cell.getCell()-_r.getCell()).abs()<Vector2i(1,1):
-				continue
-			r_pool.push_back(_r)
-		if(r_pool.size()>0):
-			var _r =r_pool[GR.rng.randi_range(0, r_pool.size() - 1)]
-			_char.location=_r.roomID
+		var room=pickRoomForMob()
+		if(room):
+			_char.location=room.roomID
 			Mobs.push_back(_char.uniqueID)
-			Global.hud.say(_char.ID +" appeared in "+_r.roomID)
+			Global.hud.say(_char.ID +" appeared in "+room.roomID)
+
+func pickRoomForMob()->DungeonRoom:
+	var r_pool:=[]
+	var player_cell=Global.World.getRoomByID(Global.pc.location)
+	for _r in self.getRooms():
+		if(player_cell.getCell()-_r.getCell()).abs()<Vector2i(1,1):
+			continue
+		r_pool.push_back(_r)
+	if(r_pool.size()>0):
+		var _r =r_pool[GR.rng.randi_range(0, r_pool.size() - 1)]
+		return _r
+	return null

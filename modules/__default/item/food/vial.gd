@@ -51,10 +51,12 @@ func doAction(action:String,target)->Result:
 	
 func loadData(data:Dictionary):
 	super(data)
-	content=GR.createItem(data["content"].ID)
-	content.loadData(data["content"])
+	if data.has("content"):
+		content=GR.createItem(data["content"].ID)
+		content.loadData(data["content"])
 		
 func saveData()->Variant:
 	var data=super()
-	data["content"]=content.saveData()
+	if content:
+		data["content"]=content.saveData()
 	return data

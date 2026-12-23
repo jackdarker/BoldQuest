@@ -9,6 +9,8 @@ class_name DungeonRoom extends Node2D
 @export_category("Build-settings")
 @export var pinned := false     ## fixed position, is never moved
 @export var mandatory := false  ## must be placed when building
+@export var boss := false  ## other NPC should avoid this, only certain Items should spawn here
+
 @export_flags("N:1", "E:2", "S:4", "W:8") var forbidden := 0 ## dont place any room here
 
 var lastVisited:int=0
@@ -72,8 +74,8 @@ func getInteractables(InteractableID:String, _char:Character=Global.pc)->Array:
 	var actions=[]
 	var tmpActions
 	var objects = get_children().filter(func(x): return (x is RoomInteractable && x.get_hidden()==0))
+	actions.push_back(TaskIdle.new())
 	if(InteractableID==""):
-		actions.push_back(TaskIdle.new())
 		for _item in objects:
 			tmpActions=_item.getAvailableActions(_char)
 			if(tmpActions.size()==0):	#no actions for interacta
@@ -86,11 +88,11 @@ func getInteractables(InteractableID:String, _char:Character=Global.pc)->Array:
 				actions.push_back(_item)
 		return actions
 	#-----------------
-	var _item=objects.filter(func(x):return(x.label==InteractableID))[0]
-	assert(_item!=null)
+	objects.filter(func(x):return(x.label==InteractableID))
+	var _item=objects[0] if objects.size()>0 else null	# it can occur that the object moved out of the room inbetween
+	#assert(_item!=null)
 	if(_item):
-		return _item.getAvailableActions(_char)
-	
+		actions.append_array(_item.getAvailableActions(_char))
 	return actions
 
 func getMobs()->Array[Character]:
@@ -103,7 +105,7 @@ func getMobs()->Array[Character]:
 func processTime(_dt:int):
 	var _mobsOld=get_children().filter(func(x):return(x is NPCIcon))
 	var _mobsHere=[]
-	if(getFloorID()!="map_castle"):
+	if(getFloorID()!="map_castle"):	#TODO
 		return
 	for _mob in getFloor().getMobs():
 		if(_mob.location==roomID):

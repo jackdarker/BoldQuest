@@ -1,7 +1,7 @@
 class_name TaskTake extends Task
 
 var target:Pickup
-func get_label()->String:
+func getName()->String:
 	return ("take "+target.getItem().getName())
 	
 func _init() -> void:

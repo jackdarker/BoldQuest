@@ -7,6 +7,10 @@ func _init() -> void:
 	duration=20*60
 	pass
 
+func onDone():
+	if char.isPlayer:
+		Global.main.getCurrentScene().menu("",true)    #TODO need to move this to processTime
+
 func getResult()->Result:
 	var _res:=Result.create(true,"")
 	if(result==TASKRESULT.DONE):

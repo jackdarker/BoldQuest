@@ -163,12 +163,13 @@ func applyDirectionID(roomid: String, dir:Direction) -> String:
 	if(!room):
 		return ""
 	var currentFloor = room.getFloorID()
-	
+	var newroom
 	var newpos = applyDirection(room.getCell(), dir)
 	if(hasRoom(currentFloor, newpos)):
-		return cells[currentFloor][newpos].roomID
-	else:
-		return ""
+		newroom = cells[currentFloor][newpos]
+		if room.has_door(dir) && newroom.has_door(GameWorld.getOppositeDir(dir)):
+			return newroom.roomID
+	return ""
 	
 func canGoID(roomid: String, dir):
 	var room = getRoomByID(roomid)

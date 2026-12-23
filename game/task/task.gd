@@ -10,7 +10,7 @@ var duration:int=10*60
 var result:=TASKRESULT.ONGOING
 var deleteMe:bool=false
 
-func get_label()->String:
+func getName()->String:
 	return ID
 
 func get_tooltip()->String:

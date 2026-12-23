@@ -1,10 +1,10 @@
-class_name MobLizardman extends Character
+class_name MobLizardman extends Mob
 
 
 func _init():
 	super()
 	getStat(StatEnum.Pain).ul=10
-	status.addItem(Status.create(StatEnum.Attitude,30,-100,100))
+	getStat(StatEnum.Attitude).value=30
 	self.ID="Lizardman"
 	self.combatAI=CombatAIBase.new()
 	self.combatAI.char=self
@@ -14,7 +14,6 @@ func getBustImage()->Texture2D:
 
 func think():
 	var room=Global.World.getRoomByID(location)
-
 	var newTask
 	if(room):
 		if(!task || (task && task is TaskIdle)):
@@ -24,11 +23,11 @@ func think():
 				newTask=TaskMove.new()
 				#newTask.target=Util.pickRandomFromArray(Global.World.getConnectedRooms(location))
 				#assignTask( newTask)
-		#if(prevTask && prevTask is TaskIdle):
+		#elif(prevTask && prevTask is TaskIdle):
 		#	assignTask(TaskRest.new() )
 		#else:
 		#	assignTask(TaskIdle.new())
-
+		
 func decideOnPC()->bool:
 	var friendly=getStat(StatEnum.Attitude).value
 	var horny=getStat(StatEnum.Lust).value

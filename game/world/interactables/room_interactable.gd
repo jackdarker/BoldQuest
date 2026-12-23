@@ -5,7 +5,7 @@ class_name RoomInteractable extends Node2D
 
 @export var label:="some action"
 
-func get_label()->String:
+func getName()->String:
 	return label
 
 func _ready() -> void:

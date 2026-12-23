@@ -13,3 +13,7 @@ func getResult()->Result:
 		_res.Msg=char.getName()+" is asleep"
 		
 	return _res
+
+func onDone():
+	if(char.isPlayer):
+		pass

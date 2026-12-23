@@ -18,6 +18,7 @@ var combatAI:CombatAIBase = null		#controlled by player if this is null
 var task:Task
 var prevTask:Task
 var interruptedTask:Task
+var flags:={}
 var despawn:bool=false	#this was spawned in combat and should despawn
 
 func _init():
@@ -124,6 +125,7 @@ func loadData(data):
 	outfit.loadData(data["outfit"])
 	status.loadData(data["status"])
 	effects.loadData(data["effects"])
+	flags = data["flags"]
 			
 func saveData()->Variant:
 	var data ={
@@ -134,6 +136,7 @@ func saveData()->Variant:
 		"outfit":outfit.saveData(),
 		"status":status.saveData(),
 		"effects":effects.saveData(),
+		"flags":flags,
 	}
 	return(data)
 #endregion

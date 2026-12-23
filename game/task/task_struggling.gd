@@ -6,7 +6,7 @@ class_name TaskStruggling extends Task
 var target:SnareTrap
 var keepQuiet:=false
 
-func get_label()->String:
+func getName()->String:
 	if keepQuiet:
 		return ("dont move")
 	else:

@@ -87,6 +87,7 @@ func renderRoom():
 	var mobs = Global.World.getRoomByID(Global.pc.location).getMobs()
 	for mob in mobs:
 		Global.hud.say(mob.getName()+" is around.")
+	Global.hud.hudCenter._createEnemyWidgets()
 
 #region DefaultExtension
 ## this extension is added before others and contains some basic dungeon stuff
@@ -103,31 +104,31 @@ class DefaultExt extends SceneExtension:
 		var room=Global.World.getRoomByID(Global.pc.location)
 		if(menuid==""):
 			# add move keys
-			if(!Global.pc.effects.hasItemID("eff_trapped")):
-				for x in GameWorld.AllDirections:
-					var _move=TaskMove.new()
-					_move.moveDirection(room.roomID,x)
-					buttons.push_back(Button_Config.new(_move.get_label(),_move.get_tooltip(),
-						Global.pc.assignTask.bind(_move),_move.canRun))
-			
+			#if(!Global.pc.effects.hasItemID("eff_trapped")):
+			for x in GameWorld.AllDirections:
+				var _move=TaskMove.new()
+				_move.moveDirection(room.roomID,x)
+				_move.char=Global.pc # hack needed for canRun
+				buttons.push_back(Button_Config.new(_move.getName(),_move.get_tooltip(),
+					Global.pc.assignTask.bind(_move),_move.canRun))
+		
 					#buttons.push_back(Button_Config.new("to "+str(x),"",
 					#	parent_scene.moveDirection.bind(GameWorld.Direction[x]).bind(room),
 					#	_cango.bind(GameWorld.Direction[x]).bind(room)))
-			else:
-				pass
+
 			# add interactables or task
 			var actions=room.getInteractables("")
 			for action in actions:
 				if(action is RoomInteractable):
-					buttons.push_back(Button_Config.new(action.get_label(), 
-						action.get_tooltip(),parent_scene.menu.bind(action.get_label())))
+					buttons.push_back(Button_Config.new(action.getName(), 
+						action.get_tooltip(),parent_scene.menu.bind(action.getName())))
 				else: # is task
-					buttons.push_back(Button_Config.new(action.get_label(), 
+					buttons.push_back(Button_Config.new(action.getName(), 
 						action.get_tooltip(),Global.pc.assignTask.bind(action),action.canRun ))
 		else: #is this InteractableID? -> add actions
 			var actions=room.getInteractables(menuid)
 			for action in actions:
-				buttons.push_back(Button_Config.new(action.get_label(), 
+				buttons.push_back(Button_Config.new(action.getName(), 
 					action.get_tooltip(),Global.pc.assignTask.bind(action),action.canRun ))
 			# see also RoomInteractable
 		return(buttons)

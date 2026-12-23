@@ -2,7 +2,7 @@ class_name TaskUnseal extends Task
 
 var target:Altar
 
-func get_label()->String:
+func getName()->String:
 	return ("use "+target.label)
 
 func _init() -> void:

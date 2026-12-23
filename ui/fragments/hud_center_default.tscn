@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://c161u4nwshfs4"]
+[gd_scene load_steps=8 format=3 uid="uid://c161u4nwshfs4"]
 
 [ext_resource type="Script" uid="uid://ci8xxr8ksbobd" path="res://ui/fragments/hud_center_default.gd" id="1_7qifn"]
 [ext_resource type="Theme" uid="uid://deq103rwplhd" path="res://ui/theme_text_bullet.tres" id="2_7qifn"]
 [ext_resource type="Texture2D" uid="uid://bjmunitvs80eh" path="res://assets/images/chars/Crab.png" id="3_tcx5w"]
 [ext_resource type="Texture2D" uid="uid://bpfguvnmwowwd" path="res://assets/images/items/Seashell.png" id="4_o8mwq"]
+[ext_resource type="PackedScene" uid="uid://sfxsabvmelqu" path="res://ui/fragments/character_hud.tscn" id="5_7qifn"]
 [ext_resource type="Theme" uid="uid://tpolvb2u4itl" path="res://theme.tres" id="5_viy71"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_en2x2"]
@@ -104,6 +105,31 @@ mouse_filter = 2
 texture = ExtResource("3_tcx5w")
 expand_mode = 1
 stretch_mode = 4
+
+[node name="list_enemys" type="ScrollContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="HFlowContainer" type="HFlowContainer" parent="VBoxContainer/list_enemys"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+
+[node name="CharacterHud" parent="VBoxContainer/list_enemys/HFlowContainer" instance=ExtResource("5_7qifn")]
+layout_mode = 2
+
+[node name="CharacterHud2" parent="VBoxContainer/list_enemys/HFlowContainer" instance=ExtResource("5_7qifn")]
+layout_mode = 2
+
+[node name="CharacterHud3" parent="VBoxContainer/list_enemys/HFlowContainer" instance=ExtResource("5_7qifn")]
+visible = false
+layout_mode = 2
+
+[node name="CharacterHud4" parent="VBoxContainer/list_enemys/HFlowContainer" instance=ExtResource("5_7qifn")]
+visible = false
+layout_mode = 2
 
 [node name="Panel" type="Panel" parent="VBoxContainer"]
 clip_contents = true

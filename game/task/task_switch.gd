@@ -4,8 +4,8 @@ class_name TaskSwitch extends Task
 
 var target:RoomInteractable
 
-func get_label()->String:
-	return ("use "+target.get_label())
+func getName()->String:
+	return ("use "+target.getName())
 	
 func _init() -> void:
 	super()

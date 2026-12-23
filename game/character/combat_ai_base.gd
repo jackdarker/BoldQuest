@@ -1,4 +1,4 @@
-class_name CombatAIBase extends Node
+class_name CombatAIBase extends Object
 
 class CombatSkillResult extends Result:
 	var skill:Skill
@@ -15,6 +15,7 @@ var char:Character:
 		wrefCharacter=weakref(value)
 	get:
 		return(wrefCharacter.get_ref())
+
 
 ## override this; default will just choose a random target and try to find a random Attack-Skill to use
 func selectCombatSkill(enemyParty:Array[Character],_ownParty:Array[Character])->CombatSkillResult:

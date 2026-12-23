@@ -9,7 +9,7 @@ func _init() -> void:
 	ID="Moving"
 	duration=3*60
 
-func get_label()->String:
+func getName()->String:
 	return ("move "+str(GameWorld.Direction.find_key(dir)))
 
 func moveDirection(actualRoomID:String,_dir:GameWorld.Direction):
@@ -20,13 +20,18 @@ func moveDirection(actualRoomID:String,_dir:GameWorld.Direction):
 func canRun()->Result:
 	var _res:=Result.create(true,"")
 	var _room=Global.World.getRoomByID(source)
-	_res.OK=Global.World.canGo(_room.getFloorID(),_room.getCell(),dir)
+	if(char.effects.hasItemID("eff_trapped")):
+		_res=Result.create(false,"You are stuck in a trap.")
+	elif(char.effects.hasItemID("eff_encounter")):
+		_res=Result.create(false,"You are busy with someone.")	
+	else:
+		_res.OK=Global.World.canGo(_room.getFloorID(),_room.getCell(),dir)
 	return _res
 
 func getResult()->Result:
 	var _res:=Result.create(true,"")
 	if(result==TASKRESULT.DONE):
-		_res.Msg=char.getName()+" arrived."
+		_res.Msg=char.getName()+" arrived in "+ char.location
 	else:
 		_res.Msg=char.getName()+" arrived."
 		

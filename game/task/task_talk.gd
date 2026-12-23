@@ -8,7 +8,7 @@ func _init() -> void:
 	ID="Talking"
 	duration=30*60
 
-func get_label()->String:
+func getName()->String:
 	return ("talk to "+charB.getName())
 
 func getResult()->Result:

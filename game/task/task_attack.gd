@@ -17,7 +17,7 @@ func _init() -> void:
 	ID="Attack"
 	duration=5*60
 
-func get_label()->String:
+func getName()->String:
 	return ("Attack "+charB.getName())
 
 func getResult()->Result:
@@ -32,9 +32,11 @@ func getResult()->Result:
 func onDone():
 	if char.isPlayer:
 		charB.getStat(StatEnum.Pain).modify(5)
+		charB.getStat(StatEnum.Attitude).modify(-50)
 		Global.main.getCurrentScene().menu("",true)    #TODO need to move this to processTime
 	else:
 		charB.getStat(StatEnum.Pain).modify(5)
+		GR.createEffect("eff_encounter").applyTo(charB)
 
 func processTime(_delta:int):
 	if(result!=TASKRESULT.ONGOING):

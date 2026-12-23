@@ -9,6 +9,9 @@ func _init() -> void:
 	ID="Inspecting"
 	duration=5*60
 
+func getName()->String:
+	return "Inspect "+target.getName()
+
 func getResult()->Result:
 	var _res:=Result.create(true,"")
 	if(result==TASKRESULT.DONE):

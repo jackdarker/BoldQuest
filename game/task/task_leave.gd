@@ -7,7 +7,7 @@ func _init() -> void:
 	ID="Leaving"
 	duration=1*60
 
-func get_label()->String:
+func getName()->String:
 	return ("exit to "+target)
 
 func getResult()->Result:

@@ -1,9 +1,11 @@
 class_name HudCenterDefault extends Control
 
-
+@onready var enemyList2=$VBoxContainer/list_enemys/HFlowContainer
 var text_bullet = preload("res://ui/fragments/text_bullet.tscn")
+var scene_charWidget = preload("res://ui/fragments/character_hud.tscn")
 
 func _ready() -> void:
+	Util.delete_children(enemyList2)
 	show_picture_center(null)
 	show_picture_left(null)
 	show_picture_right(null)
@@ -103,4 +105,40 @@ func addButton(text:String,tooltip:String,code:Callable,check=null):
 			bt.mouse_entered.connect(Global.toolTip.showTooltip.bind(bt,text,tooltip2))
 			bt.mouse_exited.connect(Global.toolTip.hideTooltip.bind(bt))
 			break
-	pass
+			
+func _createEnemyWidgets():
+	#this creates/removes widgets depending on the parts-lists
+	var i
+	var _actual=[]
+	var _actualI=[]
+	var _remove=[]
+	
+	i=0
+	var room=Global.World.getRoomByID(Global.pc.location)
+	var enemyParty = room.getMobs()
+	for _char in enemyParty:
+		_actual.push_back(_char.getName())
+		_actualI.push_back(i)
+		i+=1
+	
+	for _widget in Global.hud.hudCenter.enemyList2.get_children():
+		i=_actual.find(_widget.characterName)
+		if(i<0):
+			_remove.push_back(_widget)
+		else:
+			_actual.remove_at(i)
+			_actualI.remove_at(i)
+	
+	for _char in _remove:
+		Global.hud.hudCenter.enemyList2.remove_child(_char)
+		
+	for _index in _actualI:
+		var _char=enemyParty[_index]
+		var widget:CharacterHud =scene_charWidget.instantiate()
+		_char.status.registerSignalItemChanged(widget.on_stat_update.bind(_char).unbind(2),"pain")		
+		_char.status.registerSignalItemChanged(widget.on_stat_update.bind(_char).unbind(2),"fatigue")
+		_char.status.registerSignalItemChanged(widget.on_stat_update.bind(_char).unbind(2),StatEnum.Lust)
+		_char.effects.registerSignalItemsChanged(func(ID):widget.on_effect_update(_char,ID))
+		widget.on_stat_update.call_deferred(_char)
+		Global.hud.hudCenter.enemyList2.add_child(widget)
+		widget.on_stat_update.call_deferred(_char)
