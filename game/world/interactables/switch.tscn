@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://be1lx4e0vhb0l"]
+
+[ext_resource type="Script" uid="uid://m8bu4qq2vgeq" path="res://game/world/interactables/switch.gd" id="1_m0spo"]
+[ext_resource type="Texture2D" uid="uid://bh2c1d434f7gc" path="res://assets/images/map/switch.svg" id="2_wq6pv"]
+
+[node name="Switch" type="Node2D" groups=["Persist"]]
+script = ExtResource("1_m0spo")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_wq6pv")

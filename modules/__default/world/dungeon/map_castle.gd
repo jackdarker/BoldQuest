@@ -29,7 +29,7 @@ func _prepPieces()->Array[DungeonRoom]:
 				p.roomDescription="Arrival Portal"
 				p.doors=GameWorld.Direction.WEST | GameWorld.Direction.SOUTH
 				var exit:RoomExit=ExitScene.instantiate()
-				exit.target="MuseumEntry"
+				exit.target="CastleExit"
 				p.add_child(exit)				
 			1:
 				p.doors=GameWorld.Direction.EAST | GameWorld.Direction.WEST 
@@ -93,6 +93,14 @@ func _ready() -> void:
 	super()
 
 func beforeEnter():
+	if(GR.getFlag("Default.ResetCastle",false)):
+		GR.setFlag("Default.ResetCastle",false)
+		Util.delete_children(self)
+		for i in Mobs.size():
+			i-=1
+			GR.deleteUniqueCharacter(Mobs[i])
+			Mobs.remove_at(i)
+		
 	if(get_children().size()<=0):
 		var pieces=_prepPieces()
 		var _b=DungeonBuilder.new()

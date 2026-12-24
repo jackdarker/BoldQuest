@@ -741,4 +741,11 @@ func addCharacterAsUnique(character:Character):
 		Log.error("ERROR: character with the ID "+character.uniqueID+" already unique")
 		return
 	characterInstances[character.uniqueID]=character
+
+func deleteUniqueCharacter(uniqueID:String):
+	if !characterInstances.has(uniqueID):
+		Log.error("ERROR: character with the ID "+uniqueID+" unknown")
+		return
+	characterInstances[uniqueID].queue_free()
+	characterInstances.erase(uniqueID)
 #endregion

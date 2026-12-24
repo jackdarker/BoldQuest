@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bj5ehko80s5v5"]
+[gd_scene load_steps=10 format=3 uid="uid://bj5ehko80s5v5"]
 
 [ext_resource type="Script" uid="uid://mdmbfes3nri0" path="res://modules/__default/world/dungeon/map_museum.gd" id="1_e8yod"]
 [ext_resource type="PackedScene" uid="uid://bmqjt3osqo5g" path="res://game/world/dungeon_room.tscn" id="2_ng4h6"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dai7o0pgvccq1" path="res://game/world/interactables/bed.tscn" id="5_q8c0c"]
 [ext_resource type="PackedScene" uid="uid://b37lrja0bpjtm" path="res://game/world/interactables/exit.tscn" id="7_6lhn8"]
 [ext_resource type="Script" uid="uid://cs4dkxf1ebhpp" path="res://modules/__default/item/upperwear/shirt.gd" id="7_q8c0c"]
+[ext_resource type="PackedScene" uid="uid://be1lx4e0vhb0l" path="res://game/world/interactables/switch.tscn" id="9_oom7k"]
 
 [node name="map_museum" type="Node2D"]
 script = ExtResource("1_e8yod")
@@ -58,15 +59,20 @@ position = Vector2(8, 8)
 position = Vector2(704, 448)
 roomDescription = "You found a secret room."
 
+[node name="Pickup" parent="room 9" instance=ExtResource("4_eqskp")]
+position = Vector2(-712, -392)
+itemRef = ExtResource("7_q8c0c")
+
 [node name="room 8" parent="." instance=ExtResource("2_ng4h6")]
 position = Vector2(0, 64)
+roomName = "Medievil Age"
+roomID = "CastleExit"
 roomDescription = "You found a secret room."
 
-[node name="Exit" parent="room 8" instance=ExtResource("7_6lhn8")]
-position = Vector2(8, 8)
-target = "CastleEntry"
-label = "a fence door with a mansion behind"
+[node name="Switch" parent="room 8" instance=ExtResource("9_oom7k")]
+GlobalFlag = "Default.ResetCastle"
 
-[node name="Pickup" parent="room 8" instance=ExtResource("4_eqskp")]
-position = Vector2(-8, -8)
-itemRef = ExtResource("7_q8c0c")
+[node name="Exit" parent="room 8" instance=ExtResource("7_6lhn8")]
+target = "CastleEntry"
+floorID = "dng_castle"
+label = "some action"

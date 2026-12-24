@@ -1,7 +1,6 @@
+## something someone can interact with in a DungeonRoom
+## add SceneObject to Persist-Group and override saveData() & postLoad() !
 class_name RoomInteractable extends Node2D
-
-## something someone can interact with
-## 	add SceneObject to Persist-Group and override saveData() & postLoad()
 
 @export var label:="some action"
 

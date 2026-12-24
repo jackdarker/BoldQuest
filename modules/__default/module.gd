@@ -68,6 +68,7 @@ func getFlags():
 		"FaintMessage": flag(FlagType.Text),	#text why player fainted
 		"FatigueHigh":	flag(FlagType.Number),
 		"FluidMap":flag(FlagType.Dict),	# assignment of color to effect, see FluidBlue
+		"ResetCastle":flag(FlagType.Bool),
 		}
 
 func initGame():

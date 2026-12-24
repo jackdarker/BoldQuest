@@ -10,7 +10,7 @@ func getName()->String:
 func _init() -> void:
 	super()
 	ID="Switching"
-	duration=1*60
+	duration=5*60
 
 func getResult()->Result:
 	var _res:=Result.create(true,"")

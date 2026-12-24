@@ -88,7 +88,7 @@ func getInteractables(InteractableID:String, _char:Character=Global.pc)->Array:
 				actions.push_back(_item)
 		return actions
 	#-----------------
-	objects.filter(func(x):return(x.label==InteractableID))
+	objects=objects.filter(func(x):return(x.label==InteractableID))
 	var _item=objects[0] if objects.size()>0 else null	# it can occur that the object moved out of the room inbetween
 	#assert(_item!=null)
 	if(_item):
