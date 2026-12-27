@@ -46,7 +46,17 @@ roomDescription = "You found a secret room."
 
 [node name="room 6" parent="." instance=ExtResource("2_ng4h6")]
 position = Vector2(64, 128)
+roomName = "The Woods"
+roomID = "ForestExit"
 roomDescription = "You found a secret room."
+
+[node name="Switch" parent="room 6" instance=ExtResource("9_oom7k")]
+GlobalFlag = "Default.ResetForest"
+
+[node name="Exit" parent="room 6" instance=ExtResource("7_6lhn8")]
+target = "ForestEntry"
+floorID = "map_forest"
+label = "some action"
 
 [node name="room 7" parent="." instance=ExtResource("2_ng4h6")]
 position = Vector2(0, 128)
@@ -74,5 +84,5 @@ GlobalFlag = "Default.ResetCastle"
 
 [node name="Exit" parent="room 8" instance=ExtResource("7_6lhn8")]
 target = "CastleEntry"
-floorID = "dng_castle"
+floorID = "map_castle"
 label = "some action"

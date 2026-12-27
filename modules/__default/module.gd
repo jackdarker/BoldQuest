@@ -69,6 +69,7 @@ func getFlags():
 		"FatigueHigh":	flag(FlagType.Number),
 		"FluidMap":flag(FlagType.Dict),	# assignment of color to effect, see FluidBlue
 		"ResetCastle":flag(FlagType.Bool),
+		"ResetForest":flag(FlagType.Bool),
 		}
 
 func initGame():

@@ -1,0 +1,96 @@
+extends DungeonFloor
+
+var RoomScene=load("res://game/world/dungeon_room.tscn")
+var LootScene=load("res://game/world/interactables/lootcontainer.tscn")
+var ExitScene=load("res://game/world/interactables/exit.tscn")
+var BedScene=load("res://game/world/interactables/bed.tscn")
+var AltarScene=load("res://game/world/interactables/altar.tscn")
+var DispenserScene=load("res://game/world/interactables/dispenser.tscn")
+
+func _prepPieces()->Array[DungeonRoom]:
+	var pieces:Array[DungeonRoom]=[]
+	for i in 4:
+		var p=RoomScene.instantiate()
+		p.mandatory=true
+		match(i):
+			0:
+				p.roomID="ForestEntry"
+				p.roomName=p.roomID
+				p.roomDescription="Arrival Portal"
+				p.doors=GameWorld.Direction.WEST | GameWorld.Direction.SOUTH
+				var exit:RoomExit=ExitScene.instantiate()
+				exit.target="ForestExit"
+				p.add_child(exit)				
+			1:
+				p.doors=GameWorld.Direction.EAST | GameWorld.Direction.WEST 
+				p.roomID="Gallery"
+				p.roomName=p.roomID
+				p.roomDescription=p.roomID
+			2:
+				p.doors=GameWorld.Direction.EAST | GameWorld.Direction.WEST
+				p.roomID="Chapel"
+				p.roomName=p.roomID
+				p.roomDescription=p.roomID
+				var altar:Altar=AltarScene.instantiate()
+				p.add_child(altar)
+			3:
+				p.doors=GameWorld.Direction.EAST | GameWorld.Direction.NORTH 
+				p.roomID="Smithy"
+				p.roomName=p.roomID
+				p.roomDescription=p.roomID
+		if(i>0):
+			p.roomID=self.ID+"@"+p.roomID
+		p.name=p.roomName	#Hack: dont autogenerate node-name as load does not recover them @Node2D@22 -> _Node2D_22
+		pieces.push_back(p)
+	return pieces
+
+func _ready() -> void:
+	self.ID="map_forest"
+	self.floorName="Forest"
+	super()
+
+func beforeEnter():
+	if(GR.getFlag("Default.ResetForest",false)):
+		GR.setFlag("Default.ResetForest",false)
+		Util.delete_children(self)
+		for i in Mobs.size():
+			i-=1
+			GR.deleteUniqueCharacter(Mobs[i])
+			Mobs.remove_at(i)
+		
+	if(get_children().size()<=0):
+		var pieces=_prepPieces()
+		var _b=DungeonBuilder.new()
+		_b.build(self,pieces,GR.rng)
+		for _r in _b.grid.keys():
+			add_child(_b.grid[_r])
+		for _p in pieces:
+			if(!_p.placed):
+				_p.free() 
+		Global.World.setupMap(self.ID)
+
+func processTime(_dt:int):
+	super(_dt)
+	var _char
+	var _chars=[]
+	if(self.Mobs.size()<_chars.size()):
+		_char = GR.createCharacter(_chars[self.Mobs.size()])
+		_char.uniqueID+=str(GR.generateUniqueID())
+		GR.addCharacterAsUnique(_char)
+		var room=pickRoomForMob()
+		if(room):
+			_char.location=room.roomID
+			Mobs.push_back(_char.uniqueID)
+			Global.hud.say(_char.ID +" appeared in "+room.roomID)
+
+func pickRoomForMob()->DungeonRoom:
+	var r_pool:=[]
+	var player_cell=Global.World.getRoomByID(Global.pc.location)
+	for _r in self.getRooms():
+		if(player_cell.getCell()-_r.getCell()).abs()<Vector2i(1,1):
+			continue
+		r_pool.push_back(_r)
+	if(r_pool.size()>0):
+		var _r =r_pool[GR.rng.randi_range(0, r_pool.size() - 1)]
+		return _r
+	return null

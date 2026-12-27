@@ -85,6 +85,16 @@ func _ready()->void:
 func setupMaps():	
 		#if(mapObject.get("canMeetNPCs")):
 		#	newWorldFloor.canMeetNPCs = mapObject.canMeetNPCs
+		
+	var FluidMap:Dictionary=GR.getModuleFlag("Default","FluidMap",{})
+	if FluidMap.is_empty():
+		var colors:=["fluid_red","fluid_blue"]
+		var fluids:=["eff_arousable","eff_nausea"]
+		fluids.shuffle()
+		for i in colors.size():
+			FluidMap[colors[i]]=fluids[i]
+		GR.setModuleFlag("Default","FluidMap",FluidMap)
+	
 	floorDict={}
 	roomDict={}
 	cells={}

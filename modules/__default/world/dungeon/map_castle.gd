@@ -8,16 +8,6 @@ var AltarScene=load("res://game/world/interactables/altar.tscn")
 var DispenserScene=load("res://game/world/interactables/dispenser.tscn")
 
 func _prepPieces()->Array[DungeonRoom]:
-	# Todo place in mainscene?
-	var FluidMap:Dictionary=GR.getModuleFlag("Default","FluidMap",{})
-	if FluidMap.is_empty():
-		var colors:=["fluid_red","fluid_blue"]
-		var fluids:=["eff_arousable","eff_nausea"]
-		fluids.shuffle()
-		for i in colors.size():
-			FluidMap[colors[i]]=fluids[i]
-		GR.setModuleFlag("Default","FluidMap",FluidMap)
-	
 	var pieces:Array[DungeonRoom]=[]
 	for i in 20:
 		var p=RoomScene.instantiate()
@@ -112,6 +102,8 @@ func beforeEnter():
 				_p.free() 
 		Global.World.setupMap(self.ID)
 		Global.pc.inventory.addItem(GR.createItem("vial"))	#TODO
+	
+	Global.pc.location="CastleEntry"
 
 func processTime(_dt:int):
 	super(_dt)

@@ -2,14 +2,13 @@ extends SceneExtension
 
 ## scene extension for dungeon scene
 
-const sceneID="dng_castle"
+const sceneID="map_castle"
 
 var state:int=0
 
 
 func on_setupScene():
 	Global.pc.location="CastleEntry" #TODO
-	parent_scene.floorID="map_castle"
 	pass
 
 func on_enterScene():

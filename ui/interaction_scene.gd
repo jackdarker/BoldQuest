@@ -18,6 +18,7 @@ func setupScene():
 	#super() doesnt have sceneExt
 	scene_ext=GR.getSceneExtensions(dialogue_gdscript,self)
 	for ext in scene_ext:
+		ext.parent_scene=self
 		ext.on_setupScene()
 
 func enterScene():

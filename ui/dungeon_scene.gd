@@ -1,5 +1,7 @@
 class_name DungeonScene extends NavigationScene
 
+## Note: instantiate like so   Global.main.runScene.bind("dungeon_scene",["map_castle"])
+
 ## while a nav_scene consist of 1 room, a dungeon has several rooms that are somehow connected
 ## rooms are layed out in square grid with possible connections in 4 directions
 ## connections can be oneway or require a certain condition (unlocked,...)
@@ -9,6 +11,8 @@ class_name DungeonScene extends NavigationScene
 ## display a map of the dungeon
 ## buttons to navigate 4 directions + up/down
 
+var args:Array
+
 var moveCB:Callable	#if a move fails, run this
 var _defeated:bool=false
 var prev_pos:String
@@ -17,7 +21,11 @@ var lastInteracted:String
 var floorID:=""	## ID of the map
 
 func setupScene():
-	super()
+	#super()
+	scene_ext=GR.getSceneExtensions(floorID,self)	# "map_castle"
+	for ext in scene_ext:
+		ext.parent_scene=self
+		ext.on_setupScene()
 	var DefExt:=DefaultExt.new()
 	DefExt.parent_scene=self
 	DefExt.on_setupScene()

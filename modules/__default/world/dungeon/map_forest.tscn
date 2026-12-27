@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://kr80wjscgb0i"]
+
+[ext_resource type="Script" uid="uid://dcdg4dm2ha5jy" path="res://modules/__default/world/dungeon/map_forest.gd" id="1_xqq6y"]
+
+[node name="map_forest" type="Node2D"]
+script = ExtResource("1_xqq6y")

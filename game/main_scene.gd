@@ -66,6 +66,12 @@ func defferedRunScene(ID:String, _args = [], parentSceneUniqueID = -1):
 		actual_scene.back_image=_args[1]
 		actual_scene.args=_args.slice(2)
 		actual_scene.setupScene()
+	if(ID=="dungeon_scene"):
+		#Global.hud.visible=false
+		actual_scene=load("res://ui/dungeon_scene.tscn").instantiate()
+		actual_scene.floorID=_args[0]
+		actual_scene.args=_args.slice(1)
+		actual_scene.setupScene()
 	elif(ID=="combat_scene"):
 		actual_scene=load("res://ui/combat_scene.tscn").instantiate()
 		actual_scene.setupScene(_args[0])

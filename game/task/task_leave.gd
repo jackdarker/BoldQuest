@@ -25,7 +25,8 @@ func onDone():
 	if(_room):
 		_room._onEnter()
 	elif floorID!="": # but it might also be a room in a map that wasnt generated yet
-		Global.main.runScene(floorID) #TODO teleport to room after map was generated
+		#Global.main.runScene(floorID) #TODO teleport to room after map was generated
+		Global.main.runScene("dungeon_scene",[floorID])
 	
 	else:	# is it a scene
 		Global.main.runScene(target)

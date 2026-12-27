@@ -17,6 +17,7 @@ func _ready() -> void:
 func setupScene():
 	scene_ext=GR.getSceneExtensions(self.sceneID,self)
 	for ext in scene_ext:
+		ext.parent_scene=self
 		ext.on_setupScene()
 
 func canSave()->bool:
