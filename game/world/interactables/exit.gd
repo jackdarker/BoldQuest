@@ -24,4 +24,5 @@ func getAvailableActions(_char:Character)->Array[Task]:
 	var _task=TaskLeave.new()
 	_task.floorID=floorID
 	_task.target=target
+	_task.char=_char
 	return [_task]

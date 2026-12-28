@@ -19,6 +19,7 @@ var prev_pos:String
 var lastInteracted:String
 
 var floorID:=""	## ID of the map
+var startRoom:=""	## where does the player start in this dungeon
 
 func setupScene():
 	#super()
@@ -31,8 +32,10 @@ func setupScene():
 	DefExt.on_setupScene()
 	scene_ext.push_front(DefExt)
 	Global.World.on_enter_room.connect(_teleport)
+	self.uniqueSceneID=GR.generateUniqueID()
 	var floor=Global.World.floorDict[floorID]
 	floor.beforeEnter()
+
 
 func enterScene():
 	super()
@@ -101,6 +104,11 @@ func renderRoom():
 ## this extension is added before others and contains some basic dungeon stuff
 class DefaultExt extends SceneExtension:
 	func on_setupScene():
+		var _room=Global.World.getRoomByID(Global.pc.location)
+		if(_room && parent_scene.floorID==_room.getFloorID()):
+			pass
+		else: # when switching to this scene, if the players location is not predefined to one of the rooms here, let them use the startRoom
+			Global.pc.location=parent_scene.startRoom
 		pass
 
 	func on_enterScene():

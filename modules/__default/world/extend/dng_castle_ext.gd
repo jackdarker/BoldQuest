@@ -8,7 +8,8 @@ var state:int=0
 
 
 func on_setupScene():
-	Global.pc.location="CastleEntry" #TODO
+	#Global.pc.location="CastleEntry" #TODO
+	parent_scene.startRoom="CastleEntry"
 	pass
 
 func on_enterScene():
@@ -19,7 +20,7 @@ func get_buttons(menuid:String,buttons:Array):
 
 ## called when a room is entered
 func on_move(target:DungeonRoom):
-	state=0		
+	state=0	
 
 func beforeMove(from:DungeonRoom,to:DungeonRoom)->Result:
 	var _res:=Result.create(true,"")

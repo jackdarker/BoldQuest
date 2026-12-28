@@ -51,7 +51,7 @@ func _reset() -> void:
 		p.position = Vector2i.ZERO
 	var p=pieces[0]
 	p.placed = true
-	grid[p.position] = p
+	grid[Vector2i(p.position)] = p
 
 ## Idea: there is a set of pieces with doors. Placed pieces have open "sockets" (door present, neighbouring cell empty). 
 ## Pick a piece and a socket at random, then look for an unplaced piece that fits:
@@ -99,6 +99,8 @@ func _solve() -> void:
 		var chosen: DungeonRoom = cand[rng.randi_range(0, cand.size() - 1)]
 		chosen.position = tgt
 		chosen.placed = true
+		if tgt==Vector2i(0,0):
+			pass
 		grid[tgt] = chosen
 		if debug:
 			print("%s -> %s from %s at %s" % [chosen.roomID, GameWorld.DirLabel(d), target.roomID, tgt])

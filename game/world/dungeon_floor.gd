@@ -6,6 +6,7 @@ class_name DungeonFloor extends Node2D
 ## a room can also connect to a room in a different floor (stairs)
 ## A floor (aka Map) can either be pre-designed (as a .tscn;) 
 ## or randomized on first visit (by defining rooms and using DungeonBuilder for layout)
+# TODO make possible to add/destroy floors at runtime; when are they destroid?
 
 @export var ID:=""	## needs to be unique in the game; usually like "map_xxx.tscn"
 @export var floorName:=""	## name for display

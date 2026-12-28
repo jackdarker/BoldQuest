@@ -20,6 +20,7 @@ func _prepPieces()->Array[DungeonRoom]:
 				p.doors=GameWorld.Direction.WEST | GameWorld.Direction.SOUTH
 				var exit:RoomExit=ExitScene.instantiate()
 				exit.target="CastleExit"
+				exit.floorID="map_museum"
 				p.add_child(exit)				
 			1:
 				p.doors=GameWorld.Direction.EAST | GameWorld.Direction.WEST 

@@ -7,13 +7,12 @@ var state:int=0
 
 
 func on_setupScene():
-	Global.pc.location="MuseumEntry" #TODO 
-	#parent_scene.player_pos=Global.World.getRoomByID("MuseumEntry")
-	#assert(parent_scene.player_pos!=null)
+	#Global.pc.location="MuseumEntry" #TODO 
+	parent_scene.startRoom="MuseumEntry"
 	pass
 
 func on_enterScene():
-	parent_scene.set_bg(load("res://assets/images/bg/nav_beach_sun.png"))
+	parent_scene.set_bg(load("res://assets/images/bg/nav_museum.png"))
 
 func get_buttons(menuid:String,buttons:Array):
 	return(buttons)

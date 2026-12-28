@@ -21,12 +21,16 @@ func getResult()->Result:
 	return _res
 
 func onDone():
-	var _room=Global.World.getRoomByID(target) # is it existing room?
-	if(_room):
-		_room._onEnter()
-	elif floorID!="": # but it might also be a room in a map that wasnt generated yet
-		#Global.main.runScene(floorID) #TODO teleport to room after map was generated
+	var _room:=Global.World.getRoomByID(target) # is it existing room?
+	var _oldRoom:= Global.World.getRoomByID(char.location)
+	if(!_oldRoom): # we are not in a dungeon ?!
+		Log.error("not in dungeon!")	
+	if(_room && _oldRoom.getFloorID()==_room.getFloorID()):
+		_room._onEnter()	# already in floor, just teleport
+	elif(Global.World.floorDict.has(floorID) || (_room && _oldRoom.getFloorID()!=_room.getFloorID())): 
+		# if on different floor need to start the related scene
+		# ( it might also be a room in a map that wasnt generated yet)
+		Global.pc.location = target
 		Global.main.runScene("dungeon_scene",[floorID])
-	
 	else:	# is it a scene
 		Global.main.runScene(target)
