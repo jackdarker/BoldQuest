@@ -14,14 +14,14 @@ func on_setupScene():
 func on_enterScene():
 	parent_scene.set_bg(load("res://assets/images/bg/nav_museum.png"))
 
-func get_buttons(menuid:String,buttons:Array):
+func get_buttons(_menuid:String,buttons:Array):
 	return(buttons)
 
 ## called when a room is entered
-func on_move(target:DungeonRoom):
+func on_move(_target:DungeonRoom):
 	state=0		
 
-func beforeMove(from:DungeonRoom,to:DungeonRoom)->Result:
+func beforeMove(_from:DungeonRoom,_to:DungeonRoom)->Result:
 	var _res:=Result.create(true,"")
 	return(_res)
 

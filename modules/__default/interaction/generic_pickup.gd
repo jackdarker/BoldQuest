@@ -19,7 +19,9 @@ func get_buttons(menuid:String,buttons:Array):
 func pickup(item:ItemBase):
 	if item.hasTags([ItemTagEnum.Wear]):
 		var curse=Curse.new()
-		curse.configureCurse(item,Cutr_Onequip.new(),[Cuef_Sealing.new()])
+		var trg=Cutr_Onequip.new()
+		trg.delay=10*60
+		curse.configureCurse(item,trg,[Cuef_ClothChange.new()])
 	Global.pc.inventory.addItem(item)
 	loot=null
 	obj.onPickup()

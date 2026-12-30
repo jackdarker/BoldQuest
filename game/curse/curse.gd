@@ -70,8 +70,8 @@ func saveData()->Variant:
 		"trigger":trigger.saveData(),
 	}
 	var _list=[]
-	for item in list:
-		_list.push_back(item.saveData())
+	for _item in list:
+		_list.push_back(_item.saveData())
 	data["list"]=_list	
 	return data
 
@@ -79,9 +79,9 @@ func loadData(data:Dictionary):
 	hidden=data["hidden"]
 	trigger=GR.createCurseTrigger(data["trigger"]["ID"])	#TODO this fails if module is not present anymore
 	trigger.loadData(data["trigger"])
-	for item in data["list"]:
-		var eff=GR.createCurseEffect(item.ID)
-		eff.loadData(item)
+	for _item in data["list"]:
+		var eff=GR.createCurseEffect(_item.ID)
+		eff.loadData(_item)
 		list.push_back(eff)
 
 func onEquip():

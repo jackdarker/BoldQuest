@@ -11,6 +11,7 @@ func _init()-> void :
 	
 	scenes = [
 		"res://modules/__default/world",
+		#Note: this alos adds dng.tscn/interaction.tscn to make it available for loadData
 		]
 	scene_ext = [
 		"res://modules/__default/world/extend",
@@ -19,6 +20,8 @@ func _init()-> void :
 	items = [
 		"res://modules/__default/item",
 		"res://modules/__default/item/food",
+		"res://modules/__default/item/tools",
+		"res://modules/__default/item/footwear",
 		"res://modules/__default/item/lowerwear",
 		"res://modules/__default/item/upperwear",
 		"res://modules/__default/item/material",

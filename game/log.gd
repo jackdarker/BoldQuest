@@ -3,6 +3,7 @@ class_name Log extends Object
 static var start_time=Time.get_ticks_usec()
 
 static func _deltaTimeText()->String:
+	@warning_ignore("integer_division")
 	return (str((Time.get_ticks_usec()-start_time)/1000)+"ms   ")
 
 static func error(text: String):

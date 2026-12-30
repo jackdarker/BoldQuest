@@ -71,7 +71,7 @@ func _ready() -> void:
 	hudMode=HUDMODE.Explore
 	pass
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass #map.texture=Global.World.mapview.get_texture()
 	
 	

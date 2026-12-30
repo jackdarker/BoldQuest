@@ -3,6 +3,7 @@ class_name MainScene extends Node
 # the MAIN-scene of the game that holds references to the actual story-scene and windows
 
 signal time_passed(_secondsPassed)
+@warning_ignore("unused_signal")
 signal item_trade(giverId:String,receiverId:String,itemid:String,amount:int)	#used by queststep_deliver_item
 
 const TIME_STEP=300	#a single slot is 5min
@@ -47,11 +48,11 @@ func _ready() -> void:
 	postLoad()
 
 #region scene
-func runScene(ID:String, _args = [], parentSceneUniqueID = -1):
+func runScene(ID:String, _args = [], parentSceneUniqueID = 0):
 	defferedRunScene.call_deferred(ID,_args, parentSceneUniqueID )
 
 
-func defferedRunScene(ID:String, _args = [], parentSceneUniqueID = -1):
+func defferedRunScene(ID:String, _args = [], parentSceneUniqueID = 0):
 	var actual_scene:DefaultScene = getCurrentScene()
 	if(actual_scene && parentSceneUniqueID!=actual_scene.uniqueSceneID):
 		sceneStack.erase(actual_scene)
@@ -79,7 +80,7 @@ func defferedRunScene(ID:String, _args = [], parentSceneUniqueID = -1):
 		Global.hud.hudMode=Hud.HUDMODE.Explore
 		actual_scene = GR.createScene(ID)
 		actual_scene.setupScene()
-	if(parentSceneUniqueID >= 0):
+	if(parentSceneUniqueID > 0):
 		actual_scene.parentSceneUniqueID = parentSceneUniqueID
 	# Add it to the active scene, as child of root.
 	sceneStack.append(actual_scene)

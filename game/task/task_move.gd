@@ -2,7 +2,7 @@ class_name TaskMove extends Task
 
 var target:String  #ID of room
 var source:String
-var dir:GameWorld.Direction
+var dir:=GameWorld.Direction.NORTH
 
 func _init() -> void:
 	super()

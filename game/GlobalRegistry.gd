@@ -54,10 +54,12 @@ func getGameVersionString()->String:
 func generateUniqueID():
 	currentUniqueID += 1
 	return currentUniqueID - 1
+	#TODO we could run out of IDs if objects re created-deleted without recovering IDs
+	#sol: when object is destroyed return ID into lost&Found and when next ID should generate use one of that
 
 ## use this to initialise global random-generator to certain state
-func initRng(seed:int,state:int):
-	rng.seed = seed
+func initRng(_seed:int,state:int):
+	rng.seed = _seed
 	rng.state = state
 
 var totalStages = 10.0	#TODO
@@ -231,7 +233,7 @@ func setModuleFlag(moduleID, flagID, value)->void:
 	moduleFlags[moduleID][flagID] = value
 	moduleFlagChanged.emit(moduleID,flagID,value)
 
-func increaseModuleFlag(moduleID, flagID, addvalue = 1):
+func increaseModuleFlag(moduleID, flagID, addvalue = 1-0):
 	setModuleFlag(moduleID, flagID, getModuleFlag(moduleID, flagID, 0) + addvalue)
 
 func clearModuleFlag(moduleID, flagID):
@@ -428,7 +430,7 @@ func createScene(ID: String):
 	var scene
 	scene = scenes[ID].instantiate()
 	scene.name = scene.sceneID
-	scene.uniqueSceneID = generateUniqueID()
+	#scene.uniqueSceneID = generateUniqueID()	HACK because loadData moved to setupScene
 	return scene
 	
 #endregion

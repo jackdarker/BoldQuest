@@ -33,12 +33,13 @@ func getIconOffset()->Vector2:
 func getAvailableActions(_char:Character)->Array[Task]:
 	var tasks:Array[Task]=[]
 	var _task
+	_task=TaskInspect.new()
+	_task.target=self
 	if(_char.interuptableByTask(_task) ):
-		_task=TaskInspect.new()
-		_task.target=self
 		tasks.push_back(_task)
-		_task=TaskSwitch.new()
-		_task.target=self
+	_task=TaskSwitch.new()
+	_task.target=self
+	if(_char.interuptableByTask(_task) ):
 		tasks.push_back(_task)
 	return tasks
 

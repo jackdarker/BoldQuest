@@ -15,6 +15,7 @@ func _ready() -> void:
 
 # override this
 func setupScene():
+	generateUID()
 	scene_ext=GR.getSceneExtensions(self.sceneID,self)
 	for ext in scene_ext:
 		ext.parent_scene=self
@@ -76,8 +77,6 @@ func menu(menuid:String,no_back:=false):
 func menu_back():
 	menustack.pop_back()
 	menu(menustack.pop_back())
-
-
 
 # emergency exit
 func navigate_home():

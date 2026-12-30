@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://duoujqcrt4js5"]
+
+[ext_resource type="Script" uid="uid://cwvn5m55rpvt1" path="res://game/world/interactables/gastrap.gd" id="1_1re8x"]
+[ext_resource type="Texture2D" uid="uid://dj132t4l2afvh" path="res://assets/images/map/chest.png" id="2_5bxai"]
+
+[node name="GasTrap" type="Node2D" groups=["Persist", "Trap"]]
+script = ExtResource("1_1re8x")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_5bxai")

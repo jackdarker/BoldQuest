@@ -30,7 +30,6 @@ func getSealedItems()->Array[EquipmentBase]:
 	return _items
 
 func unseal(item:EquipmentBase):
-	var unseal:=false
 	for k in item.bonus.size():
 		k=k-1
 		var curse = item.bonus[k]

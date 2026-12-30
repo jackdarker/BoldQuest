@@ -2,6 +2,8 @@ class_name Outfit extends Node
 
 # equipped clothing and weapons
 
+enum MODE_ADDITEM {NONE=0, FORCE=1, DESTROY=2}
+
 var list:Array=[]	#[{item:x, slots:['Legs']}]
 var slots:Array[int]=[]	#see BodySlotEnum
 var wrefCharacter:WeakRef=null
@@ -58,8 +60,9 @@ func canUnequipItem(ID)->Result:
 	
 	return(result);
 
-#trys to add equipment
-func addItem(item:EquipmentBase)->Result:		#TODO force:bool=false?
+## trys to add equipment
+# force= Bitmask of MODE_ADDITEM
+func addItem(item:EquipmentBase,force:int=0)->Result:
 	var result = Result.create(true,"")
 	var _idx:Array[int] = getItemSlots(item.ID)
 	if(_idx.size()>0):
@@ -82,7 +85,7 @@ func addItem(item:EquipmentBase)->Result:		#TODO force:bool=false?
 				_oldIDs.push_back(oldId)
 				_oldSlots.append_array(getItem(oldId).slotUse)
 				var _tmp = canUnequipItem(oldId)
-				if(!_tmp.OK):
+				if(!_tmp.OK && !(force & MODE_ADDITEM.FORCE)):
 					result.msg += _tmp.msg #TODO duplicated msg if item uses multiple slots 
 					result.OK = result.OK && _tmp.OK
 	if(!result.OK):
@@ -91,7 +94,7 @@ func addItem(item:EquipmentBase)->Result:		#TODO force:bool=false?
 	
 	#auto-unequip worn items	
 	for _ID in _oldIDs:
-		removeItem(_ID)
+		removeItem(_ID,force)
 		
 	var _item=item
 	#if item is from wardrobe/Inventory, remove it there
@@ -108,13 +111,12 @@ func addItem(item:EquipmentBase)->Result:		#TODO force:bool=false?
 	#this.postItemChange(_item.name,"equipped",""/*result.msg*/);
 	return(result)
 
-
-func removeItem(ID:String, _force:bool=false)->Result:
+func removeItem(ID:String, force:int=0)->Result:
 	var result =Result.create(true,"")
 	var _allIds=getAllIds();
 	if(!_allIds.has(ID)):
 			return(result)	#already unequipped
-	result =canUnequipItem(ID) if !_force else result
+	result =canUnequipItem(ID) if !(force & 1) else result
 	if(!result.OK):
 		#this.postItemChange(ID,"unequip_fail",result.msg);
 		return(result);
@@ -122,9 +124,9 @@ func removeItem(ID:String, _force:bool=false)->Result:
 	var _item = list[_idx].item
 	result=_item.unequip()
 	list.remove_at(_idx)
-	#unequipped items go into wardrobe except bodyparts
-	if(_item.hasTags([ItemTagEnum.Body])):
-		pass# store bodyparts 
+	#unequipped items go into wardrobe except bodyparts or destroid items
+	if(_item.hasTags([ItemTagEnum.Body]) || (force & MODE_ADDITEM.DESTROY)):
+		pass
 	#elif(_item.hasTag(.Weapon)){
 		#this.parent.Inv.addItem(_item);
 	else:

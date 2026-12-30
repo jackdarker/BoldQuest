@@ -85,7 +85,7 @@ func _ready()->void:
 func setupMaps():	
 		#if(mapObject.get("canMeetNPCs")):
 		#	newWorldFloor.canMeetNPCs = mapObject.canMeetNPCs
-		
+	#TODO assign the fluidcolors a random effect	
 	var FluidMap:Dictionary=GR.getModuleFlag("Default","FluidMap",{})
 	if FluidMap.is_empty():
 		var colors:=["fluid_red","fluid_blue"]
@@ -98,23 +98,12 @@ func setupMaps():
 	floorDict={}
 	roomDict={}
 	cells={}
+	var _floorID
 	for f in get_children():
 		if(f.has_method("getRooms")):
-			#if(floorDict.has(f.ID)):
-			#	assert(false)
-			floorDict[f.ID] = f
-			if(!cells.has(f.ID)):
-				cells[f.ID] = {}
-			var _cells = f.getRooms()
-			
-			for cell in _cells:	#fix position in case wasnt placed accuratly
-				cell.global_position.x = round(cell.global_position.x / GRID) * GRID
-				cell.global_position.y = round(cell.global_position.y / GRID) * GRID
-				
-				registerRoom(f.ID, cell)
-	#camera.get_viewport()
-	addTransitions()
-	#aimCamera("room 1",true)
+			if(floorDict.has(f.ID)):
+				Log.error("ERROR: setupMap called again for "+f.ID)
+			setupMap(f.ID)
 
 func setupMap(floorID:String):
 	clearFloor(floorID)
@@ -136,8 +125,8 @@ func setupMap(floorID:String):
 
 ## ticks all rooms
 func processTime(_dt:int):
-	for floor in floorDict.values():
-		floor.processTime(_dt)
+	for _floor in floorDict.values():
+		_floor.processTime(_dt)
 	pass
 
 func hasRoom(floorid: String, pos: Vector2)->bool:
@@ -196,7 +185,6 @@ func canGo(floorid: String, pos: Vector2, dir):
 		return false
 	
 	var room1 = cells[floorid][pos]
-	var room2 = cells[floorid][pos2]
 	return(room1.doors & dir)
 
 func getConnectedRooms(roomid: String)->Array:
@@ -209,8 +197,8 @@ func getConnectedRooms(roomid: String)->Array:
 func registerRoom(floorid, room:DungeonRoom):
 	var pos:Vector2 = room.getCell()
 	if(hasRoom(floorid, pos)):
-		Log.error("Map Error: there is already a room at cell "+str(pos)+" floor: "+str(floorid)+" roomid: "+str(room.roomID))
-		room.queue_free()
+		Log.error("Map Error: there is already a room at cell "+str(pos)+" floor: "+str(floorid)+" roomid: "+str(room.name))
+		#room.queue_free()
 		return
 		
 	if(!room.roomID):
@@ -250,7 +238,7 @@ func clearFloor(floorID:String):
 		floorcells.erase(pos)
 	#floorDict.erase(floorID)	TODO 
 	
-## builts the connections between rooms
+## builts the connections between rooms (not teleporters)
 # this checks neighboring rooms and their can... properties
 func addTransitions(floorIDs:Array = []):
 	if(floorIDs.size()<=0):
@@ -258,7 +246,7 @@ func addTransitions(floorIDs:Array = []):
 	
 	for floorid in floorIDs:
 		var floorcells = cells[floorid]
-		var connectors = []
+		#var connectors = []
 		for pos in floorcells:
 			var _room = floorcells[pos]
 			for extraAstarConnection in _room.astarConnectedTo:
@@ -301,13 +289,13 @@ func addTransitions(floorIDs:Array = []):
 			if(canGo(floorid, pos, Direction.NORTH) && !canGo(floorid, pos+Vector2(0,-1), Direction.SOUTH)):
 				_room.doors = _room.doors & (Direction.EAST | Direction.SOUTH | Direction.WEST)
 
-func switchToFloor(floorID):
+func switchToFloor(_floorID):
 	var prevfloor
 	for myfloorid in floorDict:
-		var floor=floorDict[myfloorid]
-		if(floor.visible && floorID!=floorID):
-			prevfloor=floor
-		floor.visible = (myfloorid == floorID)
+		var _floor=floorDict[myfloorid]
+		if(_floor.visible && _floor.ID!=_floorID):
+			prevfloor=_floor
+		_floor.visible = (myfloorid == _floorID)
 	
 	if(prevfloor && !prevfloor.reuse):
 		clearFloor(prevfloor.ID)

@@ -11,7 +11,11 @@ var chars:Array[Character]=[]	#characters partaking in dialog,chars[0] is initia
 var enabled_buttons : Array[Button] = []
 
 
+func _init() -> void:
+	sceneID="interaction"
+
 func setupScene():
+	generateUID()
 	for arg in args:
 		if(arg is Character):
 			chars.push_back(arg)

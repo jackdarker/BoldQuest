@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://ddls6uu2kkhq0"]
+
+[ext_resource type="PackedScene" uid="uid://bi0nd3hkf3uap" path="res://ui/interaction_scene.tscn" id="1_75jvu"]
+
+[node name="InteractionScene" instance=ExtResource("1_75jvu")]

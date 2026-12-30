@@ -19,10 +19,13 @@ var prev_pos:String
 var lastInteracted:String
 
 var floorID:=""	## ID of the map
-var startRoom:=""	## where does the player start in this dungeon
+var startRoom:=""	## where does the player start in this dungeon; usually set inside floor.beforeEnter()
+
+func _init() -> void:
+	sceneID="dng"
 
 func setupScene():
-	#super()
+	generateUID()
 	scene_ext=GR.getSceneExtensions(floorID,self)	# "map_castle"
 	for ext in scene_ext:
 		ext.parent_scene=self
@@ -32,9 +35,8 @@ func setupScene():
 	DefExt.on_setupScene()
 	scene_ext.push_front(DefExt)
 	Global.World.on_enter_room.connect(_teleport)
-	self.uniqueSceneID=GR.generateUniqueID()
-	var floor=Global.World.floorDict[floorID]
-	floor.beforeEnter()
+	var _floor=Global.World.floorDict[floorID]
+	_floor.beforeEnter()
 
 
 func enterScene():
@@ -47,8 +49,14 @@ func enterScene():
 	#Global.main.doTimeProcess(5*60)
 	renderRoom()
 
-func react_scene_end(_savedTag, _args):
-	pass#prev_pos=null	#hack to enforce room.onenter 
+func saveData()->Dictionary:
+	var _data=super()
+	_data["floorID"]=floorID
+	return _data
+	
+func loadData(data):
+	super(data)
+	floorID=data["floorID"]
 
 func _teleport(_room:DungeonRoom):
 	#if(player_pos!=_room):
@@ -154,11 +162,11 @@ class DefaultExt extends SceneExtension:
 		_res.OK=Global.World.canGo(room.getFloorID(),room.getCell(),dir)
 		return _res
 
-	func beforeMove(from:DungeonRoom,to:DungeonRoom)->Result:
+	func beforeMove(_from:DungeonRoom,_to:DungeonRoom)->Result:
 		var _res:=Result.create(true,"")
 		return(_res)
 	
-	func on_move(target:DungeonRoom):
+	func on_move(_target:DungeonRoom):
 		pass
 
 #endregion

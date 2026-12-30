@@ -25,7 +25,7 @@ signal onPreEnter(room)
 var astarID
 var astarConnections:Array = []
 
-var NPCIcon=preload("res://game/world/interactables/npc.tscn")
+var NPC_Icon=preload("res://game/world/interactables/npc.tscn")
 
 func _ready() -> void:
 	if(!roomID):
@@ -74,8 +74,8 @@ func getInteractables(InteractableID:String, _char:Character=Global.pc)->Array:
 	var actions=[]
 	var tmpActions
 	var objects = get_children().filter(func(x): return (x is RoomInteractable && x.get_hidden()==0))
-	actions.push_back(TaskIdle.new())
 	if(InteractableID==""):
+		actions.push_back(TaskIdle.new())
 		for _item in objects:
 			tmpActions=_item.getAvailableActions(_char)
 			if(tmpActions.size()==0):	#no actions for interacta
@@ -105,8 +105,6 @@ func getMobs()->Array[Character]:
 func processTime(_dt:int):
 	var _mobsOld=get_children().filter(func(x):return(x is NPCIcon))
 	var _mobsHere=[]
-	if(getFloorID()!="map_castle"):	#TODO
-		return
 	for _mob in getFloor().getMobs():
 		if(_mob.location==roomID):
 			_mobsHere.push_back(_mob)
@@ -119,7 +117,7 @@ func processTime(_dt:int):
 	#add icons from new NPC
 	_mobsHere=_mobsHere.filter(func(x):return(!_mobsOld.any(func(y):return(y.ID==x.uniqueID))))
 	for _mob:Character in _mobsHere:
-		var _icon:=NPCIcon.instantiate()
+		var _icon:=NPC_Icon.instantiate()
 		_icon.ID=_mob.uniqueID
 		_icon.label=_mob.getName()
 		add_child(_icon)
@@ -130,6 +128,11 @@ func _onPreEnter():
 
 func _onEnter():
 	lastVisited=Global.main.getTime()
+	for _child in get_children():
+		if _child is Trap:
+			if _child.timeSinceTriggered<=0:
+				if(_child.walk(Global.pc).OK):
+					break
 	emit_signal("onEnter", self)
 
 func setHighlighted(high):

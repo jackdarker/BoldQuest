@@ -88,18 +88,18 @@ func deleteSaveFile(slot):
 	DirAccess.remove_absolute(SAVE_DIR.path_join(slot))
 
 var compress_save:=false
-func saveToFileRaw(path,saveData):
+func saveToFileRaw(path,_saveData):
 	if(compress_save):
 		var writer = ZIPPacker.new()
 		var err = writer.open(path)
 		if err != OK:
 			return err	#TODO?
 		writer.start_file("save")
-		writer.write_file(JSON.stringify(saveData).to_utf8_buffer())
+		writer.write_file(JSON.stringify(_saveData).to_utf8_buffer())
 		writer.close_file()
 	else:
 		var save_game=FileAccess.open(path, FileAccess.WRITE)
-		save_game.store_string(JSON.stringify(saveData))
+		save_game.store_string(JSON.stringify(_saveData))
 		save_game.close()
 		
 func saveToFile(slot):
@@ -157,22 +157,32 @@ func loadData(data):
 # only plain attributes can be restored; you have to implement some restore by adding property-setter (se pickup.gd)
 func loadDataTree(nodes_data):
 	var save_nodes = get_tree().get_nodes_in_group("Persist")
+	# first flush out all nodes that might be restored from data
 	for i in save_nodes:
 		if(i):	#nodes might be already null because they are subnodes of already deleted nodes
+			i.get_parent().remove_child(i)
 			i.free()
 		#await i.tree_exited
+		
 	for data in nodes_data:
 		# Firstly, we need to create the object and add it to the tree and set its position.
-		var new_object = load(data["scene"]).instantiate()
-		get_node(data["parent"]).add_child(new_object)
+		var new_object:Node = load(data["scene"]).instantiate()
+		for child in new_object.get_children():	# when we instantiate a scene it will bring in its child that might have "persist";  those we need to remove to be able tor replace them from saved data
+			# we assume that all relevant data of a persist node is restored from save-data or initilazed in postLoad   
+			if(child.is_in_group("Persist")):
+				child.get_parent().remove_child(child)
+				child.free()
+		var _parent=get_node(data["parent"])
+		_parent.add_child(new_object)
 		new_object.position = Vector2(data["pos_X"], data["pos_Y"])
 
 		# Now we set the remaining variables.
 		for i in data.keys():
 			if i == "filename" or i=="scene" or i == "parent" or i == "pos_x" or i == "pos_y":
 				continue
-			new_object.set(i, data[i])
+			new_object.set(i, data[i])	# f.e. new_object.prize=49
 		new_object.postLoad()
+
 
 ## calls saveData() on all games objects to extract data
 func saveData()->Variant:

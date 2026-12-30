@@ -7,7 +7,8 @@ var item:ItemBase:
 		itemRef=null
 	get():
 		return item
-
+		
+@warning_ignore("unused_variable")
 var _item:Dictionary:	#hack for save/load
 	set(value):
 		var _itemInst=GR.createItem(value["ID"])

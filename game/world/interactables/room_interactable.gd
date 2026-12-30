@@ -35,6 +35,7 @@ func set_hidden(value:int):
 	_hidden=value
 	visible=(_hidden==0)
 
+@warning_ignore("unused_variable")
 var _hiddenS:int:	#hack for save/load
 	set(value):
 		set_hidden(value)

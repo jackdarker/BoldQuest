@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://eaj5o6s1irrb"]
+
+[ext_resource type="PackedScene" uid="uid://bk5j1sap5e2xd" path="res://ui/dungeon_scene.tscn" id="1_efodv"]
+
+[node name="Scene" instance=ExtResource("1_efodv")]

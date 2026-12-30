@@ -108,10 +108,10 @@ func beforeEnter():
 
 func processTime(_dt:int):
 	super(_dt)
-	var _char
+	# add characters
 	var _chars=["Lizardman","JellyFish","Lizardman"]
 	if(self.Mobs.size()<_chars.size()):
-		_char = GR.createCharacter(_chars[self.Mobs.size()])
+		var _char = GR.createCharacter(_chars[self.Mobs.size()])
 		_char.uniqueID+=str(GR.generateUniqueID())
 		GR.addCharacterAsUnique(_char)
 		var room=pickRoomForMob()
@@ -120,6 +120,21 @@ func processTime(_dt:int):
 			Mobs.push_back(_char.uniqueID)
 			Global.hud.say(_char.ID +" appeared in "+room.roomID)
 
+	# remove some traps and spawn elsewhere
+	var _maxTraps = 4
+	# check all rooms with traps
+	var _traps=get_tree().get_nodes_in_group("Trap")
+	var _trapstotal=0
+	for i in _traps.size():
+		i-=1
+		var _trap=_traps[i] as RoomInteractable
+		if(!self.is_ancestor_of(_trap)):
+			continue
+		_trapstotal+=1
+	# pick random rooms without traps and add something	
+
+
+## dont place in player room or close by
 func pickRoomForMob()->DungeonRoom:
 	var r_pool:=[]
 	var player_cell=Global.World.getRoomByID(Global.pc.location)

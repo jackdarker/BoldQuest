@@ -63,6 +63,7 @@ func set_state(newstate):
 	next_state=newstate
 
 func setupScene(_combatSetup:CombatSetup):
+	uniqueSceneID = GR.generateUniqueID()
 	combatSetup=_combatSetup
 	turnCount=0
 	playerFleeing=false

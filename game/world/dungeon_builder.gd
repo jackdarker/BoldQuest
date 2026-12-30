@@ -19,8 +19,7 @@ static func step(c: Vector2i, d: int) -> Vector2i:
 	return Vector2i(c.x + v.x, c.y + v.y)
 
 ## call this to build the maze (placed in grid)
-func build(floor:DungeonFloor,RoomPieces:Array[DungeonRoom], p_rng:RandomNumberGenerator):
-	floorID=floor.ID
+func build(_floor:DungeonFloor,RoomPieces:Array[DungeonRoom], p_rng:RandomNumberGenerator):
 	pieces = RoomPieces
 	rng=p_rng
 	for attempt in max_attempts:
@@ -31,7 +30,7 @@ func build(floor:DungeonFloor,RoomPieces:Array[DungeonRoom], p_rng:RandomNumberG
 		if _mandatory_placed():	
 			# _connect_exits()
 			return true
-	Log.error("ERROR: map with the ID "+floorID+" failed to built")
+	Log.error("ERROR: map with the ID "+_floor.ID+" failed to built")
 	for piece in pieces:
 		if(piece.mandatory && !piece.placed):
 			Log.error("ERROR: couldnt place mandatory "+piece.roomID)
@@ -127,7 +126,7 @@ func _is_final_one(d: int, target: DungeonRoom) -> bool:
 			return false
 	return true
 
-func _in_bounds(c: Vector2i) -> bool:
+func _in_bounds(_c: Vector2i) -> bool:
 	return true
 	#TODO return c.x >= LO and c.x <= HI and c.y >= LO and c.y <= HI
 

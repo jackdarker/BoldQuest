@@ -59,8 +59,6 @@ func isKnockedOut()->bool:
 
 
 func processTime(_delta:int):
-	for item in effects.getItems():
-		item.processTime(_delta)
 	if(task):
 		task.processTime(_delta)
 		Global.hud.say(task.getResult().Msg)	#todo scene should render
@@ -68,12 +66,18 @@ func processTime(_delta:int):
 			assignTask(null)
 	else:
 		think()
+	#TODO if onTimeChange uses hud.say but there is a movetask, the move will rerender the scene and we will loose the say
+	#so I placed this after task, not sure if this solves it; I guess I should instead inject message-scenes??
+	for item in effects.getItems():
+		item.processTime(_delta)
+	for item in outfit.getItems():
+		item.onTimeChange(_delta)
 
 ## override for NPC
 func think():
 	pass
 
-func assignTask(_newtask:Task, owner:bool=true):
+func assignTask(_newtask:Task, _owner:bool=true):
 	if(!task && interruptedTask):
 		#if there is a inter.task memorize that one instead
 		prevTask=interruptedTask
@@ -88,7 +92,7 @@ func assignTask(_newtask:Task, owner:bool=true):
 		interruptedTask=task
 	
 	task=_newtask
-	if(task && owner):
+	if(task && _owner):
 		task.char=self
 		task.start()
 
