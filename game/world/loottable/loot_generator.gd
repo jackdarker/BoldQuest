@@ -7,11 +7,11 @@ static func scalePriceByTier(price:float,_tier:int=1)->float:
 	return pow(price,_tier)
 
 ## wealth is a goal-price of all items, it scales with tier 
-static func generateItems(ID:String,_wealth:float, tier:int)->Array[ItemBase]:
+static func generateItems(tableID:String,_wealth:float, tier:int)->Array[ItemBase]:
 	var wealth=scalePriceByTier(_wealth,tier)
 	var _items:Array[ItemBase]=[]
 	var _item:LootTableEntry
-	var table=GR.getLoottable(ID,tier).table
+	var table=GR.getLoottable(tableID,tier).table
 	while(table.size()>0):
 		table=table.filter(func(x): return x.price<=wealth)
 		#pick some random item from items less worth then wealth,

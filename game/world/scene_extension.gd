@@ -7,12 +7,14 @@ class Button_Config:
 	var tooltip:String=""
 	var cb:Callable
 	var enabled:Variant
+	var opt:={}
 		
-	func _init(_text:String,_tooltip:String,_cb:Callable,_enabled=null):
+	func _init(_text:String,_tooltip:String,_cb:Callable,_enabled=null,_opt:={}):
 		text=_text
 		tooltip=_tooltip
 		cb=_cb
 		enabled=_enabled
+		opt=_opt
 
 var parent_scene:DefaultScene
 

@@ -119,8 +119,8 @@ func clearOutput():
 func clearInput():
 	hudCenter.clearInput()
 
-func addButton(text:String,tooltip:String,code:Callable,check=null):
-	hudCenter.addButton(text,tooltip,code,check)
+func addButton(text:String,tooltip:String,code:Callable,check=null,opt:={}):
+	hudCenter.addButton(text,tooltip,code,check,opt)
 
 
 func fade():

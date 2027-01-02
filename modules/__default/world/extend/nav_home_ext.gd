@@ -13,7 +13,10 @@ func on_enterScene():
 func get_buttons(menuid:String,buttons:Array):
 	if(menuid==""):
 		#buttons.push_back(Button_Config.new("go somewhere else...","",parent_scene.menu.bind("walk")))
-		buttons.push_back(Button_Config.new("enter castle","",Global.main.runScene.bind("dungeon_scene",["map_castle"])))
+		buttons.push_back(Button_Config.new("enter castle","",
+			func():
+				prepareForAdventure()
+				Global.main.runScene("dungeon_scene",["map_castle"])))
 		buttons.push_back(Button_Config.new("enter museum","",Global.main.runScene.bind("dungeon_scene",["map_museum"])))
 		#buttons.push_back(Button_Config.new("craft...","",parent_scene._on_bt_craft_pressed))
 		#buttons.push_back(Button_Config.new("sleep until morning","",parent_scene._on_bt_sleep_pressed))
@@ -24,3 +27,7 @@ func get_buttons(menuid:String,buttons:Array):
 		buttons.push_back(Button_Config.new("debug","",Global.main.runScene.bind("nav_debug")))
 			
 	return(buttons)
+
+func prepareForAdventure():
+	Global.pc.outfit.addItem(GR.createItem("shorts_baggy"),Outfit.MODE_ADDITEM.FND)
+	Global.pc.outfit.addItem(GR.createItem("shirt_plain"),Outfit.MODE_ADDITEM.FND)

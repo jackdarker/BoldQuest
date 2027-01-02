@@ -2,7 +2,7 @@ class_name Outfit extends Node
 
 # equipped clothing and weapons
 
-enum MODE_ADDITEM {NONE=0, FORCE=1, DESTROY=2}
+enum MODE_ADDITEM {NONE=0, FORCE=1, DESTROY=2, FND=3}
 
 var list:Array=[]	#[{item:x, slots:['Legs']}]
 var slots:Array[int]=[]	#see BodySlotEnum

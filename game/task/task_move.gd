@@ -10,7 +10,7 @@ func _init() -> void:
 	duration=3*60
 
 func getName()->String:
-	return ("move "+str(GameWorld.Direction.find_key(dir)))
+	return (str(GameWorld.Direction.find_key(dir))) #return ("move "+str(GameWorld.Direction.find_key(dir)))
 
 func moveDirection(actualRoomID:String,_dir:GameWorld.Direction):
 	dir=_dir

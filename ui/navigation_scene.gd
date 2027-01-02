@@ -71,7 +71,7 @@ func menu(menuid:String,no_back:=false):
 		Global.hud.addButton("Next","",Global.main.removeScene.bind(self))
 	
 	for bt in buttons:		#TODO if to many buttons make subpages
-		Global.hud.addButton(bt.text,bt.tooltip,bt.cb,bt.enabled)	
+		Global.hud.addButton(bt.text,bt.tooltip,bt.cb,bt.enabled,bt.opt)	
 	
 
 func menu_back():

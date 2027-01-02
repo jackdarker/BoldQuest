@@ -22,7 +22,7 @@ func _ready() -> void:
 #					_bt.pressed.emit()
 #			break
 
-## who is dictionary of formating {"bgcolor":#49c9}	
+## who = dictionary of formating {"bgcolor":#49c9}	
 func say(text,who:Dictionary={}):
 	#msg.append_text("\n"+text)
 	var label = text_bullet.instantiate()
@@ -61,50 +61,11 @@ func clearOutput():
 
 # hide buttons
 func clearInput():
-	for bt:BaseButton in %buttons.get_children():
-		bt.disabled=true
-		bt.visible=false
-		bt.text=""
-		var pressed=bt.pressed.get_connections()			#Todo make lambda
-		for evt in pressed:
-			bt.pressed.disconnect(evt.callable)
-		var _mouse_entered=bt.mouse_entered.get_connections()
-		for evt in _mouse_entered:
-			bt.mouse_entered.disconnect(evt.callable)
-		var _mouse_exited=bt.mouse_exited.get_connections()
-		for evt in _mouse_exited:
-			bt.mouse_exited.disconnect(evt.callable)
-	pass
+	%InputPanel.clearInput()
 
+func addButton(text:String,tooltip:String,code:Callable,check=null,opt:={}):
+	%InputPanel.addButton(text,tooltip,code,check,opt)
 
-func addButton(text:String,tooltip:String,code:Callable,check=null):
-	var _i=0
-	for bt:BaseButton in %buttons.get_children():	#TODO more...page if to many buttons
-		#TODO favour undisabled button against disabled
-		_i+=1
-		var tooltip2=tooltip
-		if(!bt.visible): #choose the next unused button
-			var _act="action_"+str(_i)
-			var _key=Global.Setup.getKeyForAction(_act)
-			if(_key!=""):
-				bt.text= "["+_key+"]  "+text
-				var short:=Shortcut.new()
-				short.events=InputMap.action_get_events(_act)
-				bt.shortcut=short
-			else:
-				bt.text=text
-			#bt.tooltip_text=tooltip
-			bt.disabled=false
-			if(check):
-				var _res:Result=(check as Callable).call()
-				if !_res.OK:
-					bt.disabled=true
-				tooltip2+=_res.Msg
-			bt.visible=true
-			bt.pressed.connect(code)
-			bt.mouse_entered.connect(Global.toolTip.showTooltip.bind(bt,text,tooltip2))
-			bt.mouse_exited.connect(Global.toolTip.hideTooltip.bind(bt))
-			break
 			
 func _createEnemyWidgets():
 	#this creates/removes widgets depending on the parts-lists

@@ -23,10 +23,22 @@ var amount:int = 1:
 var bonus:Array=[]	#buff or curses
 var tags:Array=[]
 		
-#override this !
+#override this and set ID !
 func _init():
 	pass
+
+#region subversion
+## override this to return subversions of an item: potion_blue, potion_red,... 
+func getSubversions()->Array[String]:
+	return[]
 	
+## alters the ID to a subversion; you might need to override to make extra adjustments
+## see also GlobalRegistry
+func setSubversion(_ID:String):
+	if(getSubversions().has(_ID)):
+		ID=_ID
+#endregion
+
 func isEquipable()->bool:
 	return (getEquipable().size()>0)
 	

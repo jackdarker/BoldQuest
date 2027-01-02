@@ -97,7 +97,7 @@ func loadData(data):
 		var _item=GR.createEffect(item["ID"])
 		_item.loadData(item)
 		addItem(_item)
-			
+		_item.changed.emit(_item.ID)	#HACK required to update hud after loadData
 			
 func saveData()->Variant:
 	#TODO save changedCB?

@@ -1,0 +1,168 @@
+[gd_scene load_steps=4 format=3 uid="uid://bxirn8xxafd5h"]
+
+[ext_resource type="Theme" uid="uid://tpolvb2u4itl" path="res://theme.tres" id="1_g87pb"]
+[ext_resource type="Script" uid="uid://bp4spy8hv0hku" path="res://ui/fragments/buttons_nav.gd" id="2_xmu7u"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_en2x2"]
+
+[node name="ScrollContainer" type="ScrollContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_g87pb")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_en2x2")
+script = ExtResource("2_xmu7u")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="move" type="GridContainer" parent="HBoxContainer"]
+layout_mode = 2
+columns = 3
+
+[node name="Button 90" type="Button" parent="HBoxContainer/move"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #"
+
+[node name="north" type="Button" parent="HBoxContainer/move"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #"
+
+[node name="Button 92" type="Button" parent="HBoxContainer/move"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #"
+
+[node name="west" type="Button" parent="HBoxContainer/move"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #"
+
+[node name="Button 94" type="Button" parent="HBoxContainer/move"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #"
+
+[node name="east" type="Button" parent="HBoxContainer/move"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #"
+
+[node name="Button 96" type="Button" parent="HBoxContainer/move"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #"
+
+[node name="south" type="Button" parent="HBoxContainer/move"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "south"
+
+[node name="Button 98" type="Button" parent="HBoxContainer/move"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #"
+
+[node name="buttons" type="HFlowContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
+
+[node name="Button 2" type="Button" parent="HBoxContainer/buttons"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #1"
+
+[node name="Button 3" type="Button" parent="HBoxContainer/buttons"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #1"
+
+[node name="Button 4" type="Button" parent="HBoxContainer/buttons"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #1"
+
+[node name="Button 5" type="Button" parent="HBoxContainer/buttons"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #1"
+
+[node name="Button 6" type="Button" parent="HBoxContainer/buttons"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #1is also very long"
+
+[node name="Button 7" type="Button" parent="HBoxContainer/buttons"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button#1ff"
+
+[node name="Button 8" type="Button" parent="HBoxContainer/buttons"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #1"
+
+[node name="Button 9" type="Button" parent="HBoxContainer/buttons"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #1"
+
+[node name="Button 10" type="Button" parent="HBoxContainer/buttons"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #1"
+
+[node name="Button 11" type="Button" parent="HBoxContainer/buttons"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #1"
+
+[node name="Button 12" type="Button" parent="HBoxContainer/buttons"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #1"
+
+[node name="Button 13" type="Button" parent="HBoxContainer/buttons"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #1"
+
+[node name="Button 14" type="Button" parent="HBoxContainer/buttons"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #1"
+
+[node name="Button 15" type="Button" parent="HBoxContainer/buttons"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Button #1"

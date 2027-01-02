@@ -16,3 +16,11 @@ func post_sleep():
 	
 func getBustImage()->Texture2D:
 	return load("res://assets/images/chars/bust_pc_start.png")
+
+## lewdness depends of body part coverage and clothing-sluttines
+## also with respect to stand/kneel
+## extra lewdness for fetish gear and lewd piercings/tattoo (only if sentinent target)
+func clothLewdness(who:Character)->float:
+	# dig through clothing layers covering XXX unless worn item is not see-trough 
+	var _item=outfit.getItemForSlot(BodySlotEnum.Breast)
+	return 0

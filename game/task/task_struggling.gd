@@ -32,6 +32,7 @@ func onDone():
 	else:
 		Global.hud.say(char.getName()+" is struggling")
 		target.thougness-=35
+		char.getStat(StatEnum.Fatigue).modify(10)
 	if(target.thougness<0):
 		target.escaped(self.char)
 	Global.main.getCurrentScene().menu("",true)    #TODO need to move this to processTime

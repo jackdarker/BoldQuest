@@ -134,12 +134,20 @@ class DefaultExt extends SceneExtension:
 				_move.moveDirection(room.roomID,x)
 				_move.char=Global.pc # hack needed for canRun
 				buttons.push_back(Button_Config.new(_move.getName(),_move.get_tooltip(),
-					Global.pc.assignTask.bind(_move),_move.canRun))
+					Global.pc.assignTask.bind(_move),_move.canRun,{"key":GameWorld.Direction.find_key(x).to_lower()}))
 		
 					#buttons.push_back(Button_Config.new("to "+str(x),"",
 					#	parent_scene.moveDirection.bind(GameWorld.Direction[x]).bind(room),
 					#	_cango.bind(GameWorld.Direction[x]).bind(room)))
-
+			if !Global.pc.effects.getItemByID("eff_kneel"):
+				var _kneel=TaskKneel.new()
+				buttons.push_back(Button_Config.new(_kneel.getName(),_kneel.get_tooltip(),
+					Global.pc.assignTask.bind(_kneel),_kneel.canRun))
+			else:
+				var _Stand=TaskStandup.new()
+				buttons.push_back(Button_Config.new(_Stand.getName(),_Stand.get_tooltip(),
+					Global.pc.assignTask.bind(_Stand),_Stand.canRun))
+			
 			# add interactables or task
 			var actions=room.getInteractables("")
 			for action in actions:

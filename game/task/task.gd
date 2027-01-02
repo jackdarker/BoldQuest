@@ -39,6 +39,7 @@ var charB:Character:	## second characer involved in task (as target)
 func _init() -> void:
 	progress=0
 	result=TASKRESULT.ONGOING
+	char=Global.pc	#by default player is target
 
 func start():
 	Global.main.processTimeUntilTaskDone()

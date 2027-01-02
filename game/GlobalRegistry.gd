@@ -484,17 +484,22 @@ func registerItem(moduleID:String,path: String):
 	#-------------------------------------------------------------------
 	var item = load(path)
 	var itemObject = item.new()
-	items[itemObject.ID] = item
-	for tag in itemObject.getTags():
-		if(!itemsByTag.has(tag)):
-			itemsByTag[tag] = []
-		itemsByTag[tag].append(itemObject.ID)
+	var subv=itemObject.getSubversions()
+	subv.push_front(itemObject.ID)
+	for i in subv:
+		items[i] = item
+		itemObject.setSubversion(i) # subversions might have different tags
+		for tag in itemObject.getTags():
+			if(!itemsByTag.has(tag)):
+				itemsByTag[tag] = []
+			itemsByTag[tag].append(i)
 
 func createItem(ID: String)->ItemBase:
 	if(!items.has(ID)):
 		Log.error("ERROR: item with the ID "+ID+" wasn't found")
 		return null
 	var newItem = items[ID].new()
+	newItem.setSubversion(ID)
 	return newItem
 	
 func getItemIDs()->Array:
@@ -697,7 +702,7 @@ func registerSkill(moduleID:String,path: String):
 	var item = load(path)
 	var itemObject = item.new()
 	skills[itemObject.ID] = item
-
+	#TODO subversions
 
 func createSkill(ID: String)->Skill:
 	if(!skills.has(ID)):
